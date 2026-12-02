@@ -10,4 +10,6 @@ The Founder-approved direction remains: high-quality design, engineering, produc
 
 **9D:** anticipate material assumptions, dependencies, risks, opportunities and consequences across disciplines. Think ahead, act within authorization. No nine-part report, mandatory review loop or speculative feature expansion. Applicable stronger security and release gates remain unchanged.
 
+See the [CornerTech Intelligence Doctrine](intelligence-doctrine.md) for AI quality, resource efficiency and strategic foresight in intelligence research.
+
 [Full approved v1.1 and adoption history](https://github.com/Conquereleven/cornertech-ai/blob/db31f24032b87371e650b54a3f2ae6da5a05c4bf/docs/governance/world-class-operating-standard.md).
