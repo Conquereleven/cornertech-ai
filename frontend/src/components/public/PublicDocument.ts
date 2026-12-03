@@ -1,3 +1,4 @@
+import { publicSocial } from './PublicRouteManifest';
 // Build-only document composition; every rendered text/attribute is escaped.
 export type PublicDocument = {
   title: string; description: string; path: string; indexable: boolean; markup: string;
@@ -16,9 +17,9 @@ export function publicDocument(template: string, page: PublicDocument) {
     `<meta name="robots" content="${page.indexable ? 'index, follow' : 'noindex, nofollow'}">`,
     `<meta property="og:title" content="${escape(page.title)}">`,
     `<meta property="og:description" content="${escape(page.description)}">`,
-    '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="CornerTech AI">',
-    '<meta name="twitter:card" content="summary">',
+    `<meta name="twitter:title" content="${escape(page.title)}">`,
+    `<meta name="twitter:description" content="${escape(page.description)}">`,
+    ...Object.entries(publicSocial).map(([key,value])=>`<meta ${key.startsWith('og:')?'property':'name'}="${key}" content="${escape(value)}">`),
     ...(canonical ? [`<link rel="canonical" href="${escape(canonical)}">`, `<meta property="og:url" content="${escape(canonical)}">`] : []),
   ].join('\n    ');
   return template.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, '')

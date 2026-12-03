@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { PublicLanding } from './routes/PublicLanding';
-import { publicRoutes, publicMetadata, publicRobots } from './components/public/PublicRouteManifest';
+import { publicRoutes, publicMetadata, publicRobots, publicSocial } from './components/public/PublicRouteManifest';
 import { PublicUnavailable } from './components/public/PublicUnavailable';
 
 function PublicRouteEffects() {
@@ -39,8 +39,9 @@ function PublicRouteEffects() {
     };
     setTag('meta[name="description"]', 'meta', { name: 'description', content: metadata.description });
     setTag('meta[name="robots"]', 'meta', { name: 'robots', content: publicRobots(location.pathname, window.location.hostname) });
-    for (const [property, content] of [['og:title', metadata.title], ['og:description', metadata.description]]) {
-      setTag(`meta[property="${property}"]`, 'meta', { property, content });
+    for (const [key, content] of Object.entries({...publicSocial, 'og:title':metadata.title, 'og:description':metadata.description, 'twitter:title':metadata.title, 'twitter:description':metadata.description})) {
+      const attribute=key.startsWith('og:')?'property':'name';
+      setTag(`meta[${attribute}="${key}"]`, 'meta', { [attribute]:key, content });
     }
     if (metadata.indexable) {
       const canonical = 'https://cornertech.ae' + metadata.path;

@@ -16,27 +16,17 @@ describe('App',()=>{
     window.history.pushState({},'', '/');
   });
 
-  test('renders the public CornerTech AI landing without private activation',async()=>{
-    render(<App/>);
-    expect(await screen.findByRole('heading',{name:'Software built for real operations.'})).toBeInTheDocument();
+  test('renders the successor public landing without private activation',async()=>{
+    const network=vi.spyOn(globalThis,'fetch');render(<App/>);
+    expect(await screen.findByRole('heading',{name:'Building intelligence for the real world.'})).toBeInTheDocument();
     expect(screen.queryByRole('link',{name:'Sign in'})).not.toBeInTheDocument();
-    for (const link of screen.getAllByRole('link',{name:'Discuss a project'})) {
-      expect(link).toHaveAttribute('href','/#contact');
-    }
-    expect(screen.getByRole('link',{name:'Discuss a project on WhatsApp (opens in a new tab)'})).toHaveAttribute('href','https://wa.me/971555633651');
-    expect(screen.getByRole('link',{name:'Email us'})).toHaveAttribute('href','mailto:joel@cornertech.ae');
-    expect(document.getElementById('contact')).toBeInTheDocument();
+    expect(network).not.toHaveBeenCalled();
   });
 
-  test('keeps the landing static when reduced motion is requested',async()=>{
-    Object.defineProperty(window,'matchMedia',{configurable:true,writable:true,value:vi.fn().mockReturnValue({
-      matches:true,
-      media:'(prefers-reduced-motion: reduce)',
-      addEventListener:vi.fn(),
-      removeEventListener:vi.fn(),
-    })});
-    const { container }=render(<App/>);
-    await waitFor(()=>expect(container.querySelector('.co-public')).toHaveAttribute('data-motion','reduced'));
+  test('keeps the corporate landing free of continuous media',async()=>{
+    const {container}=render(<App/>);
+    expect(await screen.findByRole('heading',{level:1})).toBeInTheDocument();
+    expect(container.querySelector('video,canvas')).toBeNull();
   });
 
   test('renders the truthful non-authenticated login gateway',async()=>{

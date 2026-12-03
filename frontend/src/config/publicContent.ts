@@ -398,3 +398,149 @@ export const websiteV2Content = {
   },
   commerceCapabilities: [] as readonly [],
 } as const;
+
+// CT-WEB-V4-006. Public-safe descriptions reconciled against the existing portfolio evidence.
+export const engineeredContent = {
+  "hero": "Building intelligence for the real world.",
+  "origin": "Born in the UAE. Built for the world.",
+  "products": [
+    {
+      "id": "commerce",
+      "name": "CornerTech Commerce",
+      "stage": "In development",
+      "pillar": "Enterprise Applications",
+      "headline": "Bring the order into focus.",
+      "summary": "Storefronts, orders and merchant operations, designed as one connected workflow.",
+      "maturity": "Local integration is recorded. Hosted merchant acceptance and customer availability are pending.",
+      "scope": [
+        "Storefront and catalog",
+        "Cart and stock reservation",
+        "Order handoff and preparation"
+      ]
+    },
+    {
+      "id": "council",
+      "name": "Council OS",
+      "stage": "Staging validation",
+      "pillar": "Institutional Intelligence",
+      "headline": "A clearer operating record.",
+      "summary": "A workspace for institutional teams coordinating work, approvals and operating records.",
+      "maturity": "Staging QA is tracked. Production availability is pending.",
+      "scope": [
+        "Institutional workflows",
+        "Approval coordination",
+        "Operating records"
+      ]
+    },
+    {
+      "id": "roketh",
+      "name": "ROKETH",
+      "stage": "Local prototype",
+      "pillar": "AI Infrastructure",
+      "headline": "Execution, with a record.",
+      "summary": "An engineering workbench exploring multi-model task routing, output verification and human oversight.",
+      "maturity": "Local MVP and offline evaluation are recorded. Live validation is pending.",
+      "scope": [
+        "Model execution research",
+        "Output evaluation",
+        "Human oversight"
+      ]
+    },
+    {
+      "id": "cornerops",
+      "name": "CornerOps One",
+      "stage": "In development",
+      "pillar": "Enterprise Applications",
+      "headline": "Keep operational work connected.",
+      "summary": "An operations workspace for coordinating daily work, handoffs and controlled integrations.",
+      "maturity": "A source foundation exists. Hosted operation remains unverified.",
+      "scope": [
+        "Operational coordination",
+        "Controlled integration",
+        "Workflow continuity"
+      ]
+    },
+    {
+      "id": "regtech",
+      "name": "CornerTech RegTech",
+      "stage": "Local prototype",
+      "pillar": "Institutional Intelligence",
+      "headline": "Make obligations traceable.",
+      "summary": "Exploring a shared register for obligations, ownership and supporting evidence.",
+      "maturity": "Initial synthetic testing is recorded. Scope, rights and commercial readiness remain under validation.",
+      "scope": [
+        "Obligation register",
+        "Ownership and follow-up",
+        "Evidence organization"
+      ]
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas Agent",
+      "stage": "Research",
+      "pillar": "Institutional Intelligence",
+      "headline": "Start with the source.",
+      "summary": "Research into traceable trade opportunity intelligence for teams evaluating new markets.",
+      "maturity": "Business discovery is recorded. A validated runtime is pending.",
+      "scope": [
+        "Source-led research",
+        "Opportunity qualification",
+        "Human review"
+      ]
+    },
+    {
+      "id": "axiora",
+      "name": "Axiora AI",
+      "stage": "Research",
+      "pillar": "Frontier Research",
+      "headline": "Study how intelligence adapts.",
+      "summary": "A research line exploring adaptive learning and evaluation of small experimental systems.",
+      "maturity": "An initial neural core was evaluated on synthetic data in a local sandbox. This is research, not a generally available model.",
+      "scope": [
+        "Adaptive learning",
+        "Small-system experiments",
+        "Evaluation methods"
+      ]
+    },
+    {
+      "id": "frontier-research",
+      "name": "Frontier Research",
+      "stage": "Research",
+      "pillar": "Frontier Research",
+      "headline": "Better questions. Testable systems.",
+      "summary": "A research direction for evaluating adaptive, predictive and decision systems.",
+      "maturity": "Research direction is recorded. An independent runtime has not been verified.",
+      "scope": [
+        "Decision systems",
+        "Temporal evaluation",
+        "Reproducible experiments"
+      ]
+    }
+  ],
+  "pillars": [
+    {
+      "name": "Enterprise Applications",
+      "text": "Focused software for the work businesses run on.",
+      "href": "/products",
+      "number": "01"
+    },
+    {
+      "name": "AI Infrastructure",
+      "text": "The execution, context and control behind intelligent systems.",
+      "href": "/ai-infrastructure",
+      "number": "02"
+    },
+    {
+      "name": "Institutional Intelligence",
+      "text": "Traceable work and decisions for complex organizations.",
+      "href": "/solutions/institutions",
+      "number": "03"
+    },
+    {
+      "name": "Frontier Research",
+      "text": "Experiments that turn ambitious questions into testable knowledge.",
+      "href": "/research",
+      "number": "04"
+    }
+  ]
+} as const;

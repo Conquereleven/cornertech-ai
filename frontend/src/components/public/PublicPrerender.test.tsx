@@ -1,3 +1,6 @@
+import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { PublicLanding } from '../../routes/PublicLanding';
 // @vitest-environment node
 import { expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -9,7 +12,7 @@ const template = '<!doctype html><html lang="en"><head><title>old</title><meta n
 
 test('initial HTML contains each route copy, real content, current assets and unique canonical metadata', () => {
   const pages = prerenderPublicPages();
-  expect(pages.map(p => p.file)).toEqual(['index.html','products/commerce/index.html','solutions/index.html','404.html']);
+  expect(pages.map(p => p.file)).toEqual([...publicRoutes.map(r=>r.path==='/'?'index.html':r.path.slice(1)+'/index.html'),'404.html']);
   for (const page of pages) {
     const html = publicDocument(template, page);
     expect(html).toContain('<h1');
@@ -21,13 +24,13 @@ test('initial HTML contains each route copy, real content, current assets and un
     if (page.indexable) {
       expect(html).toContain('content="index, follow"');
       expect(html).toContain(`href="https://cornertech.ae${page.path}"`);
-      expect(page.markup).toContain(publicRoutes.find(r => r.path === page.path)!.copy.h1);
+      expect(page.markup.replace(/<[^>]*>/g,'').replace(/\s+/g,' ')).toContain(publicRoutes.find(r => r.path === page.path)!.copy.h1);
     } else {
       expect(html).toContain('content="noindex, nofollow"');
       expect(html).not.toContain('rel="canonical"');
       expect(page.markup).toContain('Page unavailable');
     }
-    expect(page.markup).not.toMatch(/Tres Leches|CornerOps|\/api\/|<form/i);
+    expect(page.markup).not.toMatch(/audit-live-overview|internal_postgresql|\/api\/|<form/i);
   }
 });
 
@@ -52,14 +55,14 @@ test('metadata escapes markup and unexpected document templates fail closed', ()
 });
 
 
-test('crawler allowlist and sitemap cover exactly the three released public routes', () => {
+test('crawler allowlist and sitemap cover exactly the candidate public routes', () => {
   const robots = readFileSync(new URL('../../../public/robots.txt', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../../../public/sitemap.xml', import.meta.url), 'utf8');
   for (const route of publicRoutes) {
     expect(robots).toContain(`Allow: ${route.path}$`);
     expect(sitemap).toContain(`<loc>https://cornertech.ae${route.path}</loc>`);
   }
-  expect(sitemap.match(/<loc>/g)).toHaveLength(3);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(publicRoutes.length);
   expect(robots).toContain('Disallow: /');
   expect(robots).not.toMatch(/Allow: \/(?:api|app|login)/);
 });
@@ -74,3 +77,6 @@ test('prerender content remains hydration-stable across a calendar-year rollover
     expect(prerenderPublicPages().map(page => page.markup)).toEqual(before);
   } finally { vi.useRealTimers(); }
 });
+
+// A query arrives only in the browser for these static documents. First render must match.
+test.each(['/contact?intent=CornerTech%20Commerce','/contact/','/contact/?intent=Research'])('contact first render at %s matches its static document',path=>{const render=(route:string)=>renderToString(<MemoryRouter initialEntries={[route]}><PublicLanding page="contact"/></MemoryRouter>);expect(render(path)).toBe(render('/contact'));});

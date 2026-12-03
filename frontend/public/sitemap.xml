@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cornertech.ae/</loc></url>
+  <url><loc>https://cornertech.ae/products</loc></url>
   <url><loc>https://cornertech.ae/products/commerce</loc></url>
+  <url><loc>https://cornertech.ae/products/council</loc></url>
+  <url><loc>https://cornertech.ae/products/roketh</loc></url>
+  <url><loc>https://cornertech.ae/products/cornerops</loc></url>
+  <url><loc>https://cornertech.ae/products/regtech</loc></url>
+  <url><loc>https://cornertech.ae/products/atlas</loc></url>
+  <url><loc>https://cornertech.ae/products/axiora</loc></url>
+  <url><loc>https://cornertech.ae/products/frontier-research</loc></url>
+  <url><loc>https://cornertech.ae/ai-infrastructure</loc></url>
+  <url><loc>https://cornertech.ae/research</loc></url>
+  <url><loc>https://cornertech.ae/industries</loc></url>
   <url><loc>https://cornertech.ae/solutions</loc></url>
+  <url><loc>https://cornertech.ae/solutions/institutions</loc></url>
+  <url><loc>https://cornertech.ae/customer-stories</loc></url>
+  <url><loc>https://cornertech.ae/customer-stories/3l-dubai</loc></url>
+  <url><loc>https://cornertech.ae/trust</loc></url>
+  <url><loc>https://cornertech.ae/company</loc></url>
+  <url><loc>https://cornertech.ae/contact</loc></url>
 </urlset>
