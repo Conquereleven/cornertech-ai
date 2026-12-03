@@ -1,8 +1,8 @@
 {
-  "base": "11abdb38ec5bb1feda8aefffcf65fc6cb396578d",
+  "base": "b4cc231a4b6bec105d8cb73d1873ef9609f4b6c8",
   "fileCount": 799,
-  "sha256": "d15cde8ac2ed71073635f60c08e0d53eabda0c297ee498ed319438677a1bb5c0",
-  "authorizedSprint": "CT-WEB-V2-RELEASE-01 + CT-INFRA-GHA-01/02 + CT-EXECUTION-STANDARD-1.0 + CT-WCOS-v1.0 / CI-output-diagnostics (Founder-approved 2026-10-27) + CT-WCOS-v1.1 (CTAI-18, Founder-approved scope 2026-11-02; adopted-status references, Founder GO 2026-11-06) + Ecosystem corporate governance closure (ECOSYSTEM-DEC-002, Founder GO 2026-11-09: AMAE v0.1 / design v0.1 / memory v0.2 / Charter RC1 decision register, docs and root agent references) + CTAI-GOV-AF-001 / REG-01 (Founder GO 2026-11-20: update existing Draft PR #112 with resource efficiency control and protected digest only; no merge/deploy) + Execution Standard 1.1 simplified governance (Founder GO: six-file candidate, protected digest, corporate PR, merge and deployment)",
+  "sha256": "c31206049c1ce720efd5093647bfa719d6d5046d162527249c7cb371ad091e22",
+  "authorizedSprint": "CT-WEB-V2-RELEASE-01 + CT-INFRA-GHA-01/02 + CT-EXECUTION-STANDARD-1.0 + CT-WCOS-v1.0 / CI-output-diagnostics (Founder-approved 2026-10-27) + CT-WCOS-v1.1 (CTAI-18, Founder-approved scope 2026-11-02; adopted-status references, Founder GO 2026-11-06) + Ecosystem corporate governance closure (ECOSYSTEM-DEC-002, Founder GO 2026-11-09: AMAE v0.1 / design v0.1 / memory v0.2 / Charter RC1 decision register, docs and root agent references) + CTAI-GOV-AF-001 / REG-01 (Founder GO 2026-11-20: update existing Draft PR #112 with resource efficiency control and protected digest only; no merge/deploy) + Execution Standard 1.1 simplified governance (Founder GO: six-file candidate, protected digest, corporate PR, merge and deployment) + CT-WEB-V4-006-R1 Production Release 001 (Founder GO 2026-12-03; route-map/method isolation, build cache and static tests only)",
   "authorizedChanges": [
     "src/app.js",
     "frontend/vite.config.ts",
@@ -17,6 +17,6 @@
     "AGENTS.md",
     "CLAUDE.md"
   ],
-  "previousSha256": "9769a57e588e597527bf1712b5083c0d4c1b5c8cfe2745d50caf3c7a833e2aef",
+  "previousSha256": "d15cde8ac2ed71073635f60c08e0d53eabda0c297ee498ed319438677a1bb5c0",
   "previousStageSha256": "5c2fc34065915876a3223f6e8622520873b98c53059e9bc5bf0647bd6be756eb"
 }

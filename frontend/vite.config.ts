@@ -6,6 +6,7 @@ import { publicDocument } from './src/components/public/PublicDocument';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => ({
+  cacheDir: '.cache/vite',
   plugins: [react(), {
     name: 'cornertech-public-prerender',
     apply: 'build',
@@ -15,7 +16,7 @@ export default defineConfig(({ mode }) => ({
       if (!entry || entry.type !== 'asset' || typeof entry.source !== 'string') throw new Error('Missing public HTML');
       const template = entry.source;
       const root = fileURLToPath(new URL('.', import.meta.url));
-      const cache = join(root, 'node_modules/.cache');
+      const cache = join(root, '.cache');
       mkdirSync(cache, { recursive: true });
       const temporary = mkdtempSync(join(cache, 'ct-public-prerender-'));
       try {

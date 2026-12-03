@@ -89,8 +89,34 @@ if (env.corneropsFrontendServeEnabled && fs.existsSync(frontendIndexPath)) {
   });
   const publicPages = Object.freeze({
     '/': 'index.html',
+    '/products': 'products/index.html',
     '/products/commerce': 'products/commerce/index.html',
+    '/products/council': 'products/council/index.html',
+    '/products/roketh': 'products/roketh/index.html',
+    '/products/cornerops': 'products/cornerops/index.html',
+    '/products/regtech': 'products/regtech/index.html',
+    '/products/atlas': 'products/atlas/index.html',
+    '/products/axiora': 'products/axiora/index.html',
+    '/products/frontier-research': 'products/frontier-research/index.html',
+    '/ai-infrastructure': 'ai-infrastructure/index.html',
+    '/research': 'research/index.html',
+    '/industries': 'industries/index.html',
     '/solutions': 'solutions/index.html',
+    '/solutions/institutions': 'solutions/institutions/index.html',
+    '/customer-stories': 'customer-stories/index.html',
+    '/customer-stories/3l-dubai': 'customer-stories/3l-dubai/index.html',
+    '/trust': 'trust/index.html',
+    '/company': 'company/index.html',
+    '/contact': 'contact/index.html',
+  });
+  // Public pages have no submission endpoint; private API method policy stays above.
+  app.all('*', (req, res, next) => {
+    const route = req.path.replace(/\/+$/, '') || '/';
+    if (Object.prototype.hasOwnProperty.call(publicPages, route) && !['GET', 'HEAD'].includes(req.method)) {
+      res.setHeader('Allow', 'GET, HEAD');
+      return res.sendStatus(405);
+    }
+    return next();
   });
   app.get('*', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');

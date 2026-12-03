@@ -642,3 +642,6 @@ export function CompanyAndContact() {
     </>
   );
 }
+
+// Corporate successor, preserving the existing public component exports.
+export { EngineeredPage } from './EngineeredPage';
