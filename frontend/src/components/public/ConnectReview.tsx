@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import './connect-review.css';
 
 const scenarios = {
   catalog: {
