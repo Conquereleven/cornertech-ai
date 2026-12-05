@@ -22,7 +22,9 @@ export function publicDocument(template: string, page: PublicDocument) {
     ...Object.entries(publicSocial).map(([key,value])=>`<meta ${key.startsWith('og:')?'property':'name'}="${key}" content="${escape(value)}">`),
     ...(canonical ? [`<link rel="canonical" href="${escape(canonical)}">`, `<meta property="og:url" content="${escape(canonical)}">`] : []),
   ].join('\n    ');
-  return template.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, '')
+  const pageTemplate = page.path === '/' ? template
+    : template.replace(/^[\t ]*<meta name="google-site-verification"[^>]*>\r?\n/gm, '');
+  return pageTemplate.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, '')
     .replace(/<meta\b[^>]*(?:name|property)=["'](?:description|robots|og:[\w:]+|twitter:[\w:]+)["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
     .replace('</head>', meta + '\n  </head>')
