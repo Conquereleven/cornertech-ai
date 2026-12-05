@@ -34,6 +34,25 @@ test('initial HTML contains each route copy, real content, current assets and un
   }
 });
 
+test('R5 early theme and editorial alternatives are restricted to four exact pages', () => {
+  const selected = new Map([
+    ['/products','products'], ['/ai-infrastructure','infrastructure'],
+    ['/research','research'], ['/company','company'],
+  ]);
+  for (const page of prerenderPublicPages()) {
+    const path = page.path.replace(/\/$/,'');
+    const slot = selected.get(path);
+    const document = publicDocument(template,page);
+    if (!slot) {
+      expect(document).not.toContain('/editorial/r5/');
+      continue;
+    }
+    expect(document).toContain('<head><script src="/editorial/r5/theme-early.js"></script>');
+    expect(page.markup).toContain(`/editorial/r5/${slot}-dark-wide.jpg`);
+    expect(page.markup).toContain('r5-light-art');
+  }
+});
+
 test('production routes can index; previews and all private/unknown routes cannot', () => {
   for (const route of publicRoutes) for (const host of ['cornertech.ae','www.cornertech.ae']) {
     expect(publicRobots(route.path,host)).toBe('index, follow');
@@ -80,3 +99,13 @@ test('prerender content remains hydration-stable across a calendar-year rollover
 
 // A query arrives only in the browser for these static documents. First render must match.
 test.each(['/contact?intent=CornerTech%20Commerce','/contact/','/contact/?intent=Research'])('contact first render at %s matches its static document',path=>{const render=(route:string)=>renderToString(<MemoryRouter initialEntries={[route]}><PublicLanding page="contact"/></MemoryRouter>);expect(render(path)).toBe(render('/contact'));});
+
+test('Google verification stays homepage-only alongside scoped early theme', () => {
+  const marked = template.replace('<head>', '<head>\n  <meta name="google-site-verification" content="test-verification">\n');
+  for (const page of prerenderPublicPages()) {
+    const document = publicDocument(marked, page);
+    const count = document.match(/name="google-site-verification"/g)?.length ?? 0;
+    expect(count).toBe(page.path === '/' ? 1 : 0);
+    if (page.path === '/') expect(document).toContain('content="test-verification"');
+  }
+});
