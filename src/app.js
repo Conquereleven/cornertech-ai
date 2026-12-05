@@ -89,6 +89,7 @@ if (env.corneropsFrontendServeEnabled && fs.existsSync(frontendIndexPath)) {
   });
   const publicPages = Object.freeze({
     '/': 'index.html',
+    '/google9b4b8f900991e023.html': 'google9b4b8f900991e023.html',
     '/products': 'products/index.html',
     '/products/commerce': 'products/commerce/index.html',
     '/products/council': 'products/council/index.html',
