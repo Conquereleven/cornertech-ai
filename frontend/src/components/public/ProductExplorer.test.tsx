@@ -1,0 +1,24 @@
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import userEvent from '@testing-library/user-event';
+import { expect, test } from 'vitest';
+import { EngineeredPage } from './EngineeredPage';
+test('search, pillar and maturity combine; no results and clear stay usable',async()=>{
+ render(<MemoryRouter><EngineeredPage page="products"/></MemoryRouter>);
+ const explorer=within(screen.getByRole('region',{name:'Product explorer'}));
+ const search=explorer.getByRole('searchbox',{name:'Search the portfolio'});
+ await userEvent.type(search,'  SOURce ');
+ expect(explorer.getByRole('heading',{name:'Atlas Agent'})).toBeInTheDocument();
+ expect(explorer.queryByRole('heading',{name:'CornerTech Commerce'})).toBeNull();
+ await userEvent.selectOptions(explorer.getByRole('combobox',{name:'Development stage'}),'In development');
+ expect(explorer.getByRole('heading',{name:'No matching products.'})).toBeInTheDocument();
+ expect(explorer.getByRole('status')).toHaveTextContent('0 entries');
+ await userEvent.click(explorer.getByRole('button',{name:'Clear filters'}));
+ expect(explorer.getByRole('status')).toHaveTextContent('8 entries');
+ expect(search).toHaveValue('');
+ await userEvent.click(explorer.getByRole('button',{name:'Institutional Intelligence'}));
+ expect(explorer.getByRole('heading',{name:'Atlas Agent'})).toBeInTheDocument();
+ await userEvent.selectOptions(explorer.getByRole('combobox',{name:'Development stage'}),'Local prototype');
+ expect(explorer.getByRole('status')).toHaveTextContent('1 entry');
+ expect(explorer.getByRole('heading',{name:'CornerTech RegTech'})).toBeInTheDocument();
+});
