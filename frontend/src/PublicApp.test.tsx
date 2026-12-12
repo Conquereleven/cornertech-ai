@@ -14,32 +14,49 @@ test.each(publicRoutes)('public direct route $path has single-source title and n
 test.each(['/login','/overview','/app/sales','/orders','/settings','/unknown'])('private/unknown %s stays unavailable',p=>{
  window.history.replaceState({},'',p);const network=vi.spyOn(globalThis,'fetch');render(<PublicApp/>);expect(screen.getByRole('heading',{name:'Page unavailable'})).toBeInTheDocument();expect(document.querySelector('link[rel=canonical]')).toBeNull();expect(document.querySelector('meta[name=robots]')).toHaveAttribute('content','noindex, nofollow');expect(network).not.toHaveBeenCalled();
 });
-test('filter changes products with honest labels',async()=>{window.history.replaceState({},'','/products');render(<PublicApp/>);await userEvent.click(screen.getByRole('button',{name:'Frontier Research'}));expect(screen.getByRole('heading',{name:'Axiora AI'})).toBeInTheDocument();expect(screen.queryByRole('heading',{name:'CornerTech Commerce'})).toBeNull();});
-test('contact intent survives navigation and selecting a subject sends nothing',async()=>{window.history.replaceState({},'','/products/commerce');const network=vi.spyOn(globalThis,'fetch');render(<PublicApp/>);await userEvent.click(screen.getByRole('link',{name:'Discuss CornerTech Commerce'}));expect(screen.getByRole('combobox',{name:'I’d like to discuss'})).toHaveValue('CornerTech Commerce');expect(screen.getByRole('link',{name:'Email CornerTech AI'}).getAttribute('href')).toContain('CornerTech%20Commerce');await userEvent.selectOptions(screen.getByRole('combobox',{name:'I’d like to discuss'}),'Research');expect(screen.getByRole('link',{name:'Email CornerTech AI'}).getAttribute('href')).toContain('Research');expect(network).not.toHaveBeenCalled();});
-test('menu supports Escape and restores trigger focus',async()=>{render(<PublicApp/>);const button=screen.getByRole('button',{name:'Open menu'});await userEvent.click(button);expect(button).toHaveAttribute('aria-expanded','true');fireEvent.keyDown(screen.getByRole('navigation',{name:'Mobile primary'}),{key:'Escape'});expect(button).toHaveAttribute('aria-expanded','false');expect(button).toHaveFocus();});
-test('history restores scroll and metadata then removes canonical for unknown',async()=>{render(<PublicApp/>);Object.defineProperty(window,'scrollY',{configurable:true,value:800});fireEvent.scroll(window);await userEvent.click(within(screen.getByRole('navigation',{name:'Primary'})).getByRole('link',{name:'Products'}));window.history.back();await waitFor(()=>expect(window.location.pathname).toBe('/'));await waitFor(()=>expect(window.scrollTo).toHaveBeenLastCalledWith(0,800));act(()=>{window.history.pushState({},'','/unknown');window.dispatchEvent(new PopStateEvent('popstate'));});await waitFor(()=>expect(document.querySelector('main')).toHaveFocus());expect(document.querySelector('link[rel=canonical]')).toBeNull();});
+test('filter changes products with honest labels',async()=>{window.history.replaceState({},'','/products');render(<PublicApp/>);await userEvent.selectOptions(screen.getByRole('combobox',{name:'Area'}),'Frontier Research');expect(screen.getByRole('heading',{name:'Axiora AI'})).toBeInTheDocument();expect(screen.queryByRole('heading',{name:'CornerTech Commerce'})).toBeNull();});
+test('contact intent survives navigation and selecting a subject sends nothing',async()=>{window.history.replaceState({},'','/products/commerce');const network=vi.spyOn(globalThis,'fetch');render(<PublicApp/>);await userEvent.click(screen.getByRole('link',{name:/Discuss this product/}));expect(screen.getByRole('combobox',{name:'I’d like to discuss'})).toHaveValue('CornerTech Commerce');expect(screen.getByRole('link',{name:/Prepare email/}).getAttribute('href')).toContain('CornerTech%20Commerce');await userEvent.selectOptions(screen.getByRole('combobox',{name:'I’d like to discuss'}),'Research');expect(screen.getByRole('link',{name:/Prepare email/}).getAttribute('href')).toContain('Research');expect(network).not.toHaveBeenCalled();});
+test('menu supports Escape and restores trigger focus',async()=>{render(<PublicApp/>);const button=screen.getByRole('button',{name:'Open navigation'});await userEvent.click(button);expect(button).toHaveAttribute('aria-expanded','true');fireEvent.keyDown(screen.getByRole('navigation',{name:'Main navigation'}),{key:'Escape'});expect(button).toHaveAttribute('aria-expanded','false');expect(button).toHaveFocus();});
+test('history restores scroll and metadata then removes canonical for unknown',async()=>{render(<PublicApp/>);Object.defineProperty(window,'scrollY',{configurable:true,value:800});fireEvent.scroll(window);await userEvent.click(within(screen.getByRole('navigation',{name:'Main navigation'})).getByRole('link',{name:'Products'}));window.history.back();await waitFor(()=>expect(window.location.pathname).toBe('/'));await waitFor(()=>expect(window.scrollTo).toHaveBeenLastCalledWith({top:800,behavior:'instant'}));act(()=>{window.history.pushState({},'','/unknown');window.dispatchEvent(new PopStateEvent('popstate'));});await waitFor(()=>expect(document.querySelector('main')).toHaveFocus());expect(document.querySelector('link[rel=canonical]')).toBeNull();});
 
 test.each(['contact','company'])('legacy home anchor #%s focuses its destination',async hash=>{window.history.replaceState({},'','/#'+hash);render(<PublicApp/>);await waitFor(()=>expect(document.querySelector('#'+hash+' h2')).toHaveFocus());});
-test('unrecognized contact intent does not enter markup or a mail subject',()=>{window.history.replaceState({},'','/contact?intent=%3Cscript%3Eprivate');render(<PublicApp/>);expect(screen.getByRole('combobox',{name:'I’d like to discuss'})).toHaveValue('Engineering project');expect(screen.getByRole('link',{name:'Email CornerTech AI'}).getAttribute('href')).not.toContain('script');});
+test('unrecognized contact intent does not enter markup or a mail subject',()=>{window.history.replaceState({},'','/contact?intent=%3Cscript%3Eprivate');render(<PublicApp/>);expect(screen.getByRole('combobox',{name:'I’d like to discuss'})).toHaveValue('Engineering project');expect(screen.getByRole('link',{name:/Prepare email/}).getAttribute('href')).not.toContain('script');});
 
 
 test.each([
- ['Discuss an engineering project','Engineering project'],
- ['Explore design partnership','Product design partnership'],
- ['Discuss the company','Investment & company']
+ [/Discuss a project/,'Engineering project'],
+ [/Explore a product/,'Product design partnership'],
+ [/Talk about CornerTech AI/,'Investment & company']
 ])('audience path %s preserves its subject without submitting',async(name,intent)=>{
  window.history.replaceState({},'','/');const network=vi.spyOn(globalThis,'fetch');render(<PublicApp/>);
  await userEvent.click(screen.getByRole('link',{name}));
  expect(window.location.pathname).toBe('/contact');
  expect(screen.getByRole('combobox',{name:'I’d like to discuss'})).toHaveValue(intent);
- const link=screen.getByRole('link',{name:'Email CornerTech AI'}).getAttribute('href')!;
+ const link=screen.getByRole('link',{name:/Prepare email/}).getAttribute('href')!;
  expect(new URL(link).searchParams.get('subject')).toBe('CornerTech AI — '+intent);
  expect(network).not.toHaveBeenCalled();
 });
 
 test('social metadata follows client navigation',async()=>{
- render(<PublicApp/>);await userEvent.click(within(screen.getByRole('navigation',{name:'Primary'})).getByRole('link',{name:'Research'}));
+ render(<PublicApp/>);await userEvent.click(within(screen.getByRole('navigation',{name:'Main navigation'})).getByRole('link',{name:'Research'}));
  expect(document.querySelector('meta[name="twitter:title"]')).toHaveAttribute('content',document.title);
- expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content','https://cornertech.ae/editorial/frontier.webp');
+ expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute('content','https://cornertech.ae/aurora/aurora-landscape-54b88c8a02.webp');
  expect(document.querySelector('meta[name="twitter:image:alt"]')).toHaveAttribute('content',expect.stringContaining('conceptual artwork'));
+});
+
+test.each([
+  ['commerce', ['Hungry Guru','3L Dubai','Golos Italia']],
+  ['hyper-pos', ['Golos Italia']],
+  ['cornerops', ['Golos Italia']],
+] as const)('case mapping for %s keeps pilot scope explicit', async (product, names) => {
+  window.history.replaceState({}, '', '/products/' + product);
+  const {container} = render(<PublicApp />);
+  expect([...container.querySelectorAll('.case-card h3')].map(n => n.textContent)).toEqual(names);
+  expect(container.querySelector('.case-card:last-child .stage')).toHaveTextContent(
+    product === 'commerce' ? 'Hosted private beta' : /pilot · qualification/);
+  await userEvent.click(screen.getByRole('link', {name: /Explore use case — Golos Italia/}));
+  expect([...container.querySelectorAll('main [data-product]')].map(n => n.getAttribute('data-product')))
+    .toEqual(['commerce', 'hyper-pos', 'cornerops']);
+  expect(screen.getByText(/hosted private storefront beta/)).toHaveTextContent(/synthetic data/);
+  expect(container.querySelector('main a[href^="http"]')).toBeNull();
 });

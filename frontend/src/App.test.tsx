@@ -18,7 +18,7 @@ describe('App',()=>{
 
   test('renders the successor public landing without private activation',async()=>{
     const network=vi.spyOn(globalThis,'fetch');render(<App/>);
-    expect(await screen.findByRole('heading',{name:'Building intelligence for the real world.'})).toBeInTheDocument();
+    expect(await screen.findByRole('heading',{name:'Make intelligence work for your business.'})).toBeInTheDocument();
     expect(screen.queryByRole('link',{name:'Sign in'})).not.toBeInTheDocument();
     expect(network).not.toHaveBeenCalled();
   });

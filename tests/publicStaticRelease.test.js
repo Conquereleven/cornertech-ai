@@ -5,7 +5,7 @@ const request = require('supertest');
 jest.mock('../src/config/env', () => ({ ...jest.requireActual('../src/config/env'), corneropsFrontendServeEnabled: true, internalApiKey: '', allowInternalNoKey: false }));
 let app;
 let dist;
-const releaseRoutes = ['/', '/products', '/products/commerce', '/products/council', '/products/roketh', '/products/cornerops', '/products/regtech', '/products/atlas', '/products/axiora', '/products/frontier-research', '/ai-infrastructure', '/research', '/industries', '/solutions', '/solutions/institutions', '/customer-stories', '/customer-stories/3l-dubai', '/trust', '/company', '/contact'];
+const releaseRoutes = ['/', '/products', '/products/commerce', '/products/hyper-pos', '/products/council', '/products/roketh', '/products/cornerops', '/products/regtech', '/products/atlas', '/products/axiora', '/products/frontier-research', '/ai-infrastructure', '/research', '/industries', '/solutions', '/solutions/institutions', '/customer-stories', '/customer-stories/3l-dubai', '/customer-stories/hungry-guru', '/customer-stories/golos-italia', '/trust', '/company', '/contact'];
 const titleFor = route => route === '/' ? 'Home' : route === '/products/commerce' ? 'Commerce' : route === '/solutions' ? 'Solutions' : `Public ${route}`;
 beforeAll(() => {
   dist = fs.mkdtempSync(path.join(os.tmpdir(), 'ct-public-serving-'));

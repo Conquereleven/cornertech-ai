@@ -53,17 +53,20 @@ function PublicRouteEffects() {
         if (node) { node.remove(); undo.push(() => { document.head.appendChild(node); }); }
       }
     }
-    const target = ['#company', '#contact'].includes(location.hash)
-      ? document.querySelector<HTMLElement>(`${location.hash} h2`) : null;
+    const target = ['#company', '#contact', '#solutions', '#products'].includes(location.hash)
+      ? document.querySelector<HTMLElement>(`${location.hash} h2`)
+      : ['#main', '#cornertech-connect-privacy', '#cornertech-connect-data-deletion'].includes(location.hash)
+        ? document.getElementById(location.hash.slice(1)) : null;
     const saved = positions.current.get(location.key);
     if (navigation === 'POP' && saved !== undefined) {
-      window.scrollTo(0, saved);
+      window.scrollTo({top: saved, behavior: 'instant'});
       document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
     } else if (target) {
       target.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+      target.tabIndex = -1;
       target.focus({ preventScroll: true });
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({top: 0, behavior: 'instant'});
       document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
     }
     return () => {
@@ -83,7 +86,7 @@ export default function PublicApp() {
   return <BrowserRouter>
     <PublicRouteEffects />
     <Routes>
-      {publicRoutes.map(route => <Route key={route.id} path={route.path} element={<PublicLanding page={route.id} />} />)}
+      {publicRoutes.map(route => <Route caseSensitive key={route.id} path={route.path} element={<PublicLanding page={route.id} />} />)}
       <Route path="*" element={<PublicUnavailable />} />
     </Routes>
   </BrowserRouter>;

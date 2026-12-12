@@ -3,6 +3,7 @@ Disallow: /
 Allow: /$
 Allow: /products$
 Allow: /products/commerce$
+Allow: /products/hyper-pos$
 Allow: /products/council$
 Allow: /products/roketh$
 Allow: /products/cornerops$
@@ -17,6 +18,8 @@ Allow: /solutions$
 Allow: /solutions/institutions$
 Allow: /customer-stories$
 Allow: /customer-stories/3l-dubai$
+Allow: /customer-stories/hungry-guru$
+Allow: /customer-stories/golos-italia$
 Allow: /trust$
 Allow: /company$
 Allow: /contact$

@@ -34,22 +34,14 @@ test('initial HTML contains each route copy, real content, current assets and un
   }
 });
 
-test('R5 early theme and editorial alternatives are restricted to four exact pages', () => {
-  const selected = new Map([
-    ['/products','products'], ['/ai-infrastructure','infrastructure'],
-    ['/research','research'], ['/company','company'],
-  ]);
+test('Aurora preferences run before paint and only approved Home uses the two original landscape assets', () => {
   for (const page of prerenderPublicPages()) {
-    const path = page.path.replace(/\/$/,'');
-    const slot = selected.get(path);
     const document = publicDocument(template,page);
-    if (!slot) {
-      expect(document).not.toContain('/editorial/r5/');
-      continue;
+    expect(document).toContain('<head><script src="/aurora/preferences.js"></script>');
+    expect(document).not.toContain('/editorial/r5/');
+    for (const hash of ['54b88c8a02', 'd7f9d0f260']) {
+      expect(page.markup.includes('/aurora/aurora-landscape-' + hash + '.webp')).toBe(page.path === '/');
     }
-    expect(document).toContain('<head><script src="/editorial/r5/theme-early.js"></script>');
-    expect(page.markup).toContain(`/editorial/r5/${slot}-dark-wide.jpg`);
-    expect(page.markup).toContain('r5-light-art');
   }
 });
 
