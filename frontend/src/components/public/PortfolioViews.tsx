@@ -111,7 +111,7 @@ export function ProductPage({id}: {id:ProductId}) {
         <p className="lede">{p.summary}</p>
         <div className="actions">
           <Action to={contactLink(research?collaboration:p.name)}>{research?'Discuss research':'Discuss this product'}</Action>
-          {p.cases.length>0&&<a className="text-action" href="#applications">See {p.cases.length===1?'the pilot':'use cases'} ↓</a>}
+          {p.cases.length>0&&<Link className="text-action" to="#applications">See {p.cases.length===1?'the pilot':'use cases'} ↓</Link>}
         </div>
         <p className="availability">{p.maturity}</p>
       </div>

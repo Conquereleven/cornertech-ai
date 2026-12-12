@@ -8,7 +8,7 @@ export function AuroraHome() {
   function tab(index: number) {
     return {
       tabIndex: active === index ? 0 : -1,
-      'aria-selected': active === index,
+      'aria-selected': expanded && active === index,
       onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
         const next: Record<string, number> = {
           ArrowRight: (index + 1) % 3, ArrowDown: (index + 1) % 3,

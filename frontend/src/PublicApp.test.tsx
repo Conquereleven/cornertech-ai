@@ -96,4 +96,11 @@ test('solution choices reveal one panel and restore keyboard focus', async () =>
   await userEvent.keyboard('{Escape}');
   expect(screen.queryByRole('tabpanel')).toBeNull();
   expect(tabs[1]).toHaveFocus();
+  expect(screen.queryByRole('tab', {selected: true})).toBeNull();
+});
+
+test.each(['commerce', 'hyper-pos', 'cornerops'])('direct %s case link focuses the section after hydration', async id => {
+  window.history.replaceState({}, '', '/products/' + id + '#applications');
+  render(<PublicApp/>);
+  await waitFor(() => expect(document.querySelector('#applications h2')).toHaveFocus());
 });
