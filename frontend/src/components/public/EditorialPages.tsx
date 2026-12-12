@@ -26,16 +26,48 @@ function Solutions() {
   return <>
     <section className="directory-head"><div className="wrap"><p className="eyebrow">Solutions</p>
       <h1 tabIndex={-1}>{introductions.solutions[1]}</h1>
-      <nav aria-label="Solution areas" className="jump-links">{solutions.map(([id,label])=><a key={id} href={'#'+id}>{label} ↓</a>)}</nav>
+      <nav aria-label="Solution areas" className="jump-links">{solutions.map(([id,label])=><Link key={id} to={'#'+id}>{label} ↓</Link>)}</nav>
     </div></section>
     <div className="wrap">{solutions.map(([id,label,title,copy,art,action,to],i)=>
       <section key={id} id={id} className="solution-row">
         <div><p className="eyebrow">0{i+1} / {label}</p><h2 tabIndex={-1}>{title}</h2>
-          <p className="lede">{copy}</p><Action quiet to={to}>{action}</Action></div>
+          <p className="lede">{copy}</p><div className="pair">
+            {id==='operations'&&<Action quiet to="/products/hyper-pos">See Hyper POS</Action>}
+            <Action quiet to={to}>{action}</Action></div></div>
         <AuroraArt kind={art}/>
       </section>)}</div>
     <Closing title="Where does your team lose time?" label="Discuss your workflow" intent="Engineering project"/>
   </>;
+}
+
+function Progress({page}: {page:'company'|'technology'|'institutions'}) {
+  const evidence = {
+    company:'Ask to see the milestones, the limits of the tests and what still needs approval.',
+    technology:'A technical review can compare the catalog test with a separate order review and inventory check.',
+    institutions:'For an approval pilot, use the same distinction between a working example and permission to act on live records.'
+  };
+  return <section className="wrap work-strip milestones">
+    <div><p className="eyebrow">From projects to a platform</p>
+      <h2>What has been tested?</h2><p className="lede">{evidence[page]}</p></div>
+    <ol>
+      <li><span>01 / Published</span><h3>Two independent storefronts</h3>
+        <p><Link to="/customer-stories/hungry-guru">Hungry Guru</Link> offers pack selection. <Link to="/customer-stories/3l-dubai">3L Dubai</Link> lets shoppers configure a cake. Each runs on its own site.</p></li>
+      <li><span>02 / Private beta</span><h3>A shared commerce platform</h3>
+        <p>The Golos Italia storefront has been tested in a hosted private beta using synthetic data. Merchant activation is pending. <Link to="/customer-stories/golos-italia">Explore the order rehearsal</Link>.</p></li>
+    </ol>
+  </section>;
+}
+
+function Pilot() {
+  return <section className="pilot" id="pilot"><div className="wrap work-strip">
+    <p className="eyebrow">Proposed pilot</p><h2>Test one decision together.</h2>
+    <Steps items={[
+      ['Set the scope','Pick a decision, a sample dataset and the person responsible for approval. Start with synthetic records. Any use of real data requires separate permission.'],
+      ['Agree on success','Choose the measures and thresholds together. For a policy change, count correct referrals, missed evidence and requests held for the wrong reason.'],
+      ['Review the evidence','Walk through a working demonstration. Compare accepted and held cases with the reviewer’s decisions. Inspect the reasons and decide together whether to refine, stop or expand.']
+    ]}/>
+    <Action to={contactLink('Pilot proposal')}>Discuss a pilot</Action>
+  </div></section>;
 }
 
 function Technology() {
@@ -60,12 +92,14 @@ function Technology() {
     </section>
     <section className="wrap work-strip"><p className="eyebrow">Engineering direction</p><h2>What the system needs.</h2>
       <Steps items={[
-        ['Context','CornerMemory and Enterprise Brain explore how to retrieve a permitted source and retain its origin.'],
-        ['Model selection','CornerRouterWay is a design for matching a task to a model within the agreed access rules.'],
-        ['Control','Identity and Intelligence Platform work focuses on permissions, human approval and a record of the action.']
+        ['Context','Show the reviewer the permitted document and the passage behind the answer.'],
+        ['Model selection','Choose a model that can handle the task within your data access rules. Test it against a known answer.'],
+        ['Control','Limit who can see a request. Record who accepted it, who held it and why.']
       ]}/>
-      <p className="availability">These are proposed building blocks. ROKETH is an engineering prototype for testing tasks and reviewing outputs.</p>
+      <p className="availability">ROKETH is a prototype for evaluating AI answers. Your team sets the rules and retains the final decision.</p>
     </section>
+    <Progress page="technology"/>
+    <Pilot/>
   </>;
 }
 
@@ -85,8 +119,10 @@ function Institutions() {
       </li>)}</ol>
       <div className="pair"><Action quiet to="/products/council">Trace approvals in Council OS</Action>
         <Action quiet to="/products/regtech">Explore obligations in RegTech</Action></div>
-      <p className="availability">Council OS is in testing. RegTech is a prototype. Your organisation retains decision authority.</p>
+      <p className="availability">Council OS is being tested. RegTech is a prototype. Your organisation decides who may approve a change.</p>
     </section>
+    <Pilot/>
+    <Progress page="institutions"/>
   </>;
 }
 
@@ -126,13 +162,22 @@ function Industries() {
 function Company() {
   return <>
     <Lead page="company"><div className="actions"><Action to="/customer-stories">See our work</Action>
-      <Action quiet to={contactLink('Investment & company')}>Talk to the team</Action></div></Lead>
-    <section className="wrap work-strip company-story"><div>
-      <p className="eyebrow">CornerTech AI DWC-LLC</p><h2>United Arab Emirates</h2></div>
-      <div><h3>How we work with you</h3><p className="lede">We start with one task your team can show us. Together we map the decisions, agree what information can be used and choose a small test that would demonstrate value.</p>
-        <p className="lede">A storefront can show how a product choice reaches the cart. An institutional pilot can test whether a reviewer can trace a decision to its source.</p>
-        <Action quiet to="/solutions">Find a starting point</Action></div>
+      <Action quiet to={contactLink('Engineering project')}>Talk to the team</Action></div></Lead>
+    <Progress page="company"/>
+    <section className="wrap work-strip pathways">
+      <p className="eyebrow">CornerTech AI DWC-LLC · United Arab Emirates</p>
+      <h2>What would you like to assess?</h2>
+      <div className="role-strip">
+        <article><h3>Customers</h3><p>Bring one process that slows your team down. Ask how a controlled pilot could test the change.</p>
+          <Action quiet to="#pilot">See the pilot proposal</Action></article>
+        <article><h3>Investors</h3><p>Request a product walkthrough and a review of what is live, in testing or still in research.</p>
+          <Action quiet to={contactLink('Investment & company')}>Discuss investment</Action></article>
+        <article><h3>Technology partners</h3><p>Explore a possible integration. Compare the information each system needs and agree where a person must approve an action.</p>
+          <Action quiet to={contactLink('Technology partnership')}>Discuss a technology partnership</Action></article>
+      </div>
+      <p className="availability">We can share demonstrations and supporting records where permissions allow.</p>
     </section>
+    <Pilot/>
   </>;
 }
 

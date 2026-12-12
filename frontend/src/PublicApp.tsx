@@ -53,7 +53,7 @@ function PublicRouteEffects() {
         if (node) { node.remove(); undo.push(() => { document.head.appendChild(node); }); }
       }
     }
-    const target = ['#company', '#contact', '#solutions', '#products', '#operations', '#commerce', '#enterprise', '#applications'].includes(location.hash)
+    const target = ['#company', '#contact', '#solutions', '#products', '#operations', '#commerce', '#enterprise', '#applications', '#pilot', '#rehearsal'].includes(location.hash)
       ? document.querySelector<HTMLElement>(`${location.hash} h2`)
       : ['#main', '#cornertech-connect-privacy', '#cornertech-connect-data-deletion'].includes(location.hash)
         ? document.getElementById(location.hash.slice(1)) : null;

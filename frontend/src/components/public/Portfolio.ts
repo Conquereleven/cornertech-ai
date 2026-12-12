@@ -4,7 +4,7 @@ export const products = {
     id: 'commerce', name: 'CornerTech Commerce', short: 'Commerce', pillar: 'Enterprise Applications',
     stage: 'Private beta', headline: 'Carry every choice from shelf to order.',
     summary: 'Give shoppers a clear way to choose a pack or variant. Give your team the same details when it is time to prepare the order.',
-    maturity: 'The shared platform is in private beta. Merchant activation is pending.',
+    maturity: 'The shared platform is in private beta. Work to open it to merchants is under way.',
     steps: [
       ['Choose', 'A shopper compares available variants and selects a pack size.'],
       ['Review', 'The cart shows the selection and quantity together so the shopper can correct a mistake.'],
@@ -28,7 +28,7 @@ export const products = {
     id: 'cornerops', name: 'CornerOps One', short: 'CornerOps One', pillar: 'Enterprise Applications',
     stage: 'Pilot qualification', headline: 'Find the orders that need a decision.',
     summary: 'See where an order depends on stock or a supplier. Put the exception in front of the manager who can resolve it.',
-    maturity: 'The Golos Italia pilot is in qualification. Live merchant integration is pending.',
+    maturity: 'Golos Italia is the designated pilot site. The team is checking readiness before any live connection.',
     steps: [
       ['Orders', 'A shift manager reviews the orders due for preparation.'],
       ['Stock', 'The manager compares the items needed with stock on hand and flags a shortage.'],
@@ -40,7 +40,7 @@ export const products = {
     id: 'council', name: 'Council OS', short: 'Council OS', pillar: 'Institutional Intelligence',
     stage: 'In testing', headline: 'Keep the reason behind each approval.',
     summary: 'Bring the request, supporting document and responsible reviewer together so a later decision can be traced back to its source.',
-    maturity: 'Council OS is being tested in a staging environment. Public access is pending.',
+    maturity: 'Teams are testing the approval process with sample records. Public access is pending.',
     steps: [
       ['Request', 'A coordinator attaches the proposed change and the source document.'],
       ['Review', 'The assigned reviewer checks the evidence and asks for any missing details.'],
@@ -124,20 +124,20 @@ export const stories = {
     evidence: '3L Dubai runs an independent live website. This project is separate from the shared Commerce platform.',
     steps: [
       ['Find a cake', 'Browse the bakery by category and open a product to see the options available for it.'],
-      ['Choose a variant', 'Select the version that fits the occasion and check the product details.'],
-      ['Review the order', 'Confirm the chosen variant and quantity in the cart before checkout.'],
+      ['Choose a flavour and size', 'For a tres leches cake, check the available sizes for the chosen flavour before adding it to the cart.'],
+      ['Review the order', 'Check the flavour, size and quantity together. If a size is unavailable, return to the other options.'],
     ],
     products: ['commerce'], url: null
   },
   'golos-italia': {
     name: 'Golos Italia', sector: 'Restaurant & hospitality', stage: 'Private beta / designated pilot',
     headline: 'One restaurant order, three perspectives.',
-    summary: 'Follow a restaurant order from a guest choosing a dish to the cashier checking it and a manager reviewing stock.',
-    evidence: 'The hosted private storefront beta uses synthetic data. POS and operations pilots are in qualification. Commercial activation and live integration are pending.',
+    summary: 'Follow a sample order from a guest choosing a dish to the cashier checking it and a manager reviewing stock.',
+    evidence: 'The hosted private storefront beta uses synthetic data. Teams are checking whether the cashier and operations pilots are ready for use at the restaurant. Merchant activation and live integration are pending.',
     steps: [
       ['Guest', 'In the private Commerce beta, a test guest selects a menu item and reviews a rehearsal order.'],
-      ['Cashier', 'In a Hyper POS rehearsal, a guest changes a side dish. The next cashier needs to see which version the guest confirmed.'],
-      ['Manager', 'In the CornerOps One scenario, two orders need the last portion of an ingredient. The manager checks alternatives before promising a time.'],
+      ['Cashier', 'In DEMO-01 a guest switches from salad to fries. The cashier flags the change for the next shift.'],
+      ['Manager', 'In DEMO-01 two orders need the last portion of fries. The manager checks alternatives with the kitchen.'],
     ],
     products: ['commerce', 'hyper-pos', 'cornerops'], url: null
   }

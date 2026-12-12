@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { products, stories, examples, caseCopy, type ProductId, type StoryId } from './Portfolio';
 import { contactLink, relatedSource, type Intent } from './Inquiry';
+import { ProductExhibit, OrderRehearsal } from './ProductEvidence';
 import { AuroraArt } from './AuroraArt';
 import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 
@@ -82,40 +83,25 @@ export function Catalog() {
   </>;
 }
 
-function IllustratedSteps({id}: {id:ProductId}) {
-  const [active,setActive]=useState(0);
-  const steps=products[id].steps;
-  return <figure className="product-figure">
-    <AuroraArt kind={id} step={active}/>
-    <figcaption className="step-deck glass">
-      <div className="step-counter"><span className="micro">Illustrative workflow</span><span>0{active+1} / 03</span></div>
-      <div role="group" aria-label="Explore the workflow" className="step-buttons">
-        {steps.map(([label],i)=><button key={label} aria-pressed={i===active} onClick={()=>setActive(i)}>{label}</button>)}
-      </div>
-      <p aria-live="polite">{steps[active][1]}</p>
-    </figcaption>
-  </figure>;
-}
-
 export function ProductPage({id}: {id:ProductId}) {
   const p=products[id];
   const example=Object.hasOwn(examples,id)?examples[id as keyof typeof examples]:null;
   const research=p.stage==='Research';
   const collaboration:Intent=research?`${p.name} collaboration`:`${p.name} design partnership`;
   return <>
-    <section className={'product-intro scene'+(research?' science':'')}><div className="wrap product-layout">
+    <section className={'product-intro scene exhibit-'+id+(research?' science':'')}><div className="wrap product-layout">
       <div className="product-lead">
         <p className="eyebrow"><Link to="/products">Products</Link> / {p.pillar}</p>
         <h1 tabIndex={-1}>{p.name}</h1>
         <p className="product-promise">{p.headline}</p>
         <p className="lede">{p.summary}</p>
         <div className="actions">
-          <Action to={contactLink(research?collaboration:p.name)}>{research?'Discuss research':'Discuss this product'}</Action>
+          <Action to={contactLink(research?collaboration:p.name)}>{research?'Discuss a research collaboration':'Discuss this product'}</Action>
           {p.cases.length>0&&<Link className="text-action" to="#applications">See {p.cases.length===1?'the pilot':'use cases'} ↓</Link>}
         </div>
         <p className="availability">{p.maturity}</p>
       </div>
-      <IllustratedSteps id={id} key={id}/>
+      <ProductExhibit id={id} key={id}/>
     </div></section>
     {p.cases.length>0?<section id="applications" className="work-strip wrap">
       <div className="strip-heading"><div><p className="eyebrow">Customer stories</p>
@@ -127,9 +113,10 @@ export function ProductPage({id}: {id:ProductId}) {
       <div className="strip-heading"><div><p className="eyebrow">{research?'Proposed study':'Illustrative scenario'}</p>
           <h2>{example[0]}</h2></div>
         <Action to={research?'/research':id==='roketh'?'/ai-infrastructure':'/solutions/institutions'} quiet>{research?'Research methods':id==='roketh'?'Technology':'Institutional work'}</Action></div>
-      <Steps items={example[1]}/>
+      {research?<div className="experiment"><Steps items={example[1]}/></div>
+        :<Steps items={example[1]}/>}
     </section>}
-    <Closing title={research?'Have a study to propose?':'What would this look like for your team?'} label={research?'Propose a study':'Explore a design partnership'} intent={collaboration}/>
+    {!research&&<Closing title="What would this look like for your team?" label="Discuss a design partnership" intent={collaboration}/>}
   </>;
 }
 
@@ -154,21 +141,25 @@ export function StoryPage({id}: {id:StoryId}) {
           <div className="actions">
             {s.url&&<a className="primary-cta" href={s.url} rel="noopener noreferrer" target="_blank">Visit public storefront ↗</a>}
             <Action to={contact} quiet={!!s.url}>Discuss this use case</Action>
+            {id==='golos-italia'&&<Link className="text-action" to="#rehearsal" state={{product:origin}}>Follow DEMO-01 ↓</Link>}
           </div>
         </div>
         <figure><AuroraArt kind={id}/><figcaption className="micro">Concept illustration · {s.stage}</figcaption></figure>
       </div>
     </section>
-    <section className="story-body wrap">
+    {id==='golos-italia'?<>
+      <OrderRehearsal/>
+      <p className="wrap rehearsal-note">{s.evidence}</p>
+    </>:<section className="story-body wrap">
       <div className="story-caption"><p className="eyebrow">Illustrative workflow</p>
-        <h2>{id==='golos-italia'?'Three roles in the pilot.':id==='3l-dubai'?'From bakery to basket.':'From pack to cart.'}</h2>
+        <h2>{id==='3l-dubai'?'From bakery to basket.':'From pack to cart.'}</h2>
         <p>{s.evidence}</p>
       </div>
       <Steps items={s.steps}/>
-    </section>
+    </section>}
     <section className="wrap work-strip">
       <div className="strip-heading"><h2>{s.products.length===1?'Explore the related product.':'Explore each product.'}</h2>
-        <Action to={contact} quiet>Discuss {s.name}</Action></div>
+        <Action to="/customer-stories" quiet>All customer stories</Action></div>
       <div className="case-grid">{s.products.map(key=><ProductCard key={key} id={key} wide={s.products.length===1}/>)}</div>
     </section>
   </>;

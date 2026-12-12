@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { contactLink } from './Inquiry';
 import { StoryCard } from './PortfolioViews';
 
 export function AuroraHome() {
@@ -44,7 +45,7 @@ export function AuroraHome() {
           <a className="primary-cta" href="#solutions">Explore our solutions <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
               <path d="M6 16h19m-7-7 7 7-7 7" />
             </svg></a>
-          <a className="secondary-cta" href="#products"><svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 32 32">
+          <a className="secondary-cta" href="/products"><svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 32 32">
               <circle cx="16" cy="16" r="13" />
               <path d="M16 9v13m-6-6 6 6 6-6" />
             </svg> Explore our products</a>
@@ -122,12 +123,15 @@ export function AuroraHome() {
       <div className="wrap solution-answer" onKeyDown={e=>{if(e.key==='Escape')closeDetail();}}>
         {[
           ['Keep the sale connected to the operation.', 'Follow a shopper’s choice from the storefront to the cart and the team preparing the order.', '/products/commerce', 'Explore Commerce'],
-          ['Give the next shift a clear starting point.', 'See how a manager can check stock, review open orders and decide what needs attention.', '/products/cornerops', 'Explore CornerOps One'],
+          ['Give the next shift a clear starting point.', 'Check an order change at the till or review a stock issue with the shift manager.', '/products/cornerops', 'Explore CornerOps One'],
           ['Keep a person in charge of the decision.', 'Follow a document from the first request to a reviewer, with the evidence attached.', '/solutions/institutions', 'Explore institutional workflows'],
         ].map(([title,copy,path,label],i)=>
           <article key={path} aria-labelledby={'sol-'+i} id={'detail-'+i} role="tabpanel" tabIndex={0} hidden={!expanded||active!==i}>
             <div><h3>{title}</h3><p>{copy}</p></div>
-            <Link className="text-action" to={path}>{label} →</Link>
+            <div className="answer-links">
+              {i===1&&<Link className="text-action" to="/products/hyper-pos">Explore Hyper POS →</Link>}
+              <Link className="text-action" to={path}>{label} →</Link>
+            </div>
             <button type="button" onClick={closeDetail}>Back to choices ↑</button>
           </article>)}
       </div>
@@ -240,13 +244,13 @@ export function AuroraHome() {
           <p>Choose a focused conversation about your goals. We will scope the next step together.</p>
         </div>
         <div className="contact-paths">
-          <Link to="/contact?intent=Engineering%20project"><span><small>01 / Enterprise</small><strong>Discuss a project</strong></span><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
+          <Link to={contactLink('Engineering project')}><span><small>01 / Enterprise</small><strong>Discuss a project</strong></span><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
               <path d="M6 16h19m-7-7 7 7-7 7" />
             </svg></Link>
-          <Link to="/contact?intent=Product%20design%20partnership"><span><small>02 / Design partners</small><strong>Explore a product</strong></span><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
+          <Link to={contactLink('Product design partnership')}><span><small>02 / Design partners</small><strong>Discuss a design partnership</strong></span><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
               <path d="M6 16h19m-7-7 7 7-7 7" />
             </svg></Link>
-          <Link to="/contact?intent=Investment%20%26%20company"><span><small>03 / Investors</small><strong>Talk about CornerTech AI</strong></span><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
+          <Link to={contactLink('Investment & company')}><span><small>03 / Investors</small><strong>Discuss investment</strong></span><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 32 32">
               <path d="M6 16h19m-7-7 7 7-7 7" />
             </svg></Link>
         </div>

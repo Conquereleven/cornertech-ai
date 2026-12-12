@@ -4,13 +4,13 @@ import { siteConfig } from '../../config/siteConfig';
 import { products, stories, type ProductId, type StoryId } from './Portfolio';
 import { AuroraArt } from './AuroraArt';
 
-const topics = ['Engineering project', 'Product design partnership', 'Investment & company', 'AI Infrastructure', 'Research', 'Security requirements', 'Institutional workflows'] as const;
+const topics = ['Engineering project', 'Product design partnership', 'Investment & company', 'AI Infrastructure', 'Research', 'Security requirements', 'Institutional workflows', 'Technology partnership', 'Pilot proposal'] as const;
 type ProductName = typeof products[ProductId]['name'];
 type StoryName = typeof stories[StoryId]['name'];
 export type Intent = typeof topics[number] | ProductName | StoryName | `${ProductName} design partnership` | `${ProductName} collaboration`;
 type Choice = {value: Intent; label: string};
 const groups: {name:string; items: Choice[]}[] = [
-  {name:'Conversations',items:topics.map((value, i) => ({value,label:['Engineering','Design partnership','Company','AI infrastructure','Research','Security','Institutions'][i]}))},
+  {name:'Conversations',items:topics.map((value, i) => ({value,label:['Engineering','Design partnership','Investment','AI infrastructure','Research','Security','Institutions','Tech partnership','Pilot proposal'][i]}))},
   {name:'Customer stories',items:Object.values(stories).map(s => ({value:s.name,label:s.name}))},
   {name:'Products',items:Object.values(products).map(p => ({value:p.name,label:p.short}))},
   {name:'Design partnerships',items:Object.values(products).map(p => ({value:`${p.name} design partnership`,label:(p.id==='frontier-research'?'Frontier':p.short) + ' design'}))},
@@ -25,9 +25,12 @@ export function relatedSource(story:StoryId, source:unknown) {
 }
 function decode(search:string) {
   const params = new URLSearchParams(search);
-  const value = choices.find(x=>x.value===params.get('intent'))?.value ?? topics[0];
+  const requested = params.getAll('intent');
+  const value = requested.length === 1
+    ? choices.find(x=>x.value===requested[0])?.value ?? topics[0]
+    : topics[0];
   const story = Object.values(stories).find(s=>s.name===value);
-  const source = story?.products.find(id=>id===params.get('from'));
+  const source = params.getAll('from').length===1 ? story?.products.find(id=>id===params.get('from')) : undefined;
   return {value, source};
 }
 export function Inquiry() {
@@ -36,6 +39,9 @@ export function Inquiry() {
   useEffect(()=>setSelection(decode(search)),[search]);
   const {value,source}=selection;
   const subject = 'CornerTech AI — ' + value + (source ? ' · ' + products[source].name : '');
+  const encoded = encodeURIComponent(subject);
+  const email = 'mailto:' + siteConfig.contactEmail + '?subject=' + encoded;
+  const chat = siteConfig.whatsappUrl && siteConfig.whatsappUrl + '?text=' + encoded;
   return <section className="inquiry-page">
     <div className="wrap inquiry-layout">
       <div className="inquiry-heading">
@@ -53,12 +59,12 @@ export function Inquiry() {
         }}>
           {groups.map(g=><optgroup key={g.name} label={g.name}>{g.items.map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</optgroup>)}
         </select>
-        <div className="subject" role="status"><span className="micro">Email subject</span><strong>{subject}</strong></div>
-        <a className="primary-cta" href={'mailto:'+siteConfig.contactEmail+'?subject='+encodeURIComponent(subject)} id="email-link">Prepare email ↗</a>
-        <p className="fine">Your email app opens with this subject. You choose what to send. Leave out credentials and sensitive records.</p>
+        <div className="subject" role="status"><span className="micro">Inquiry subject</span><strong>{subject}</strong></div>
+        <a className="primary-cta" href={email} id="email-link">Prepare email ↗</a>
+        <p className="fine">Both email links use this subject. {chat&&'WhatsApp opens a draft with the same text. '}You choose whether to send it. Leave out sensitive details.</p>
         <div className="contact-direct">
-          <a href={'mailto:'+siteConfig.contactEmail}>{siteConfig.contactEmail}</a>
-          {siteConfig.whatsappUrl && <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}
+          <a href={email}>{siteConfig.contactEmail}</a>
+          {chat && <a href={chat} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}
         </div>
         <Link to="/trust#cornertech-connect-privacy" className="fine">CornerTech Connect privacy notice →</Link>
       </div>

@@ -61,6 +61,7 @@ export function AuroraArt({kind, compact = false, step = 0}: {kind: Motif; compa
   }
   function constellation() {
     return <g transform="translate(300 180)" fill="none" stroke={edge}>
+      {kind==='atlas'&&<circle r="100" fill={face} opacity=".83"/>}
       <circle r="101" fill={frost} strokeWidth="2"/>
       {series(13).map(i=><ellipse key={i} rx={9+i*7.5} ry="100" transform={`rotate(${kind==='atlas'? -23:i*14})`} opacity=".62"/>)}
       {series(4).map(i=><ellipse key={i} rx={158+i*18} ry={38+i*7} transform={`rotate(${-28+i*4})`} opacity=".78"/>)}
@@ -81,7 +82,13 @@ export function AuroraArt({kind, compact = false, step = 0}: {kind: Motif; compa
         <path d="M188 213Q197 134 274 110M172 226Q292 281 427 225" strokeWidth="5" fill="none"/>
         <circle cx="300" cy="84" r="15" fill={side}/></g>;
       case 'hyper-pos': return documentSheet(true);
-      case 'council': case 'regtech': case 'institutions':return documentSheet(false);
+      case 'council': return <g transform="translate(300 183)" stroke={edge} strokeWidth="2">
+        <ellipse rx="135" ry="79" fill={side}/><ellipse cy="-14" rx="135" ry="79" fill={face}/>
+        <ellipse cy="-14" rx="103" ry="55" fill={frost}/>
+        {series(8).map(i=><circle key={i} cx={Math.round(158*Math.cos(i*Math.PI/4))} cy={Math.round(-14+113*Math.sin(i*Math.PI/4))} r="18" fill={paint('orb')}/>)}
+        <path d="M-34 -10l24 21 50 -50" strokeWidth="8" strokeLinecap="round"/>
+      </g>;
+      case 'regtech': case 'institutions':return documentSheet(false);
       case 'cornerops': case 'industries': return <>{slab(210,177,82,41,78,0)}{slab(389,177,82,41,78,1)}{slab(300,228,82,41,78,2)}{slab(300,105,82,41,78,3)}</>;
       case 'trust':return <g fill={face} stroke={edge} strokeWidth="2"><path d="M300 53Q354 90 410 91Q418 235 300 307Q182 235 190 91Q246 90 300 53Z"/><path d="M300 78Q354 109 389 109Q393 219 300 282Q207 219 211 109Q248 109 300 78Z" fill={frost}/><path d="M253 169l32 32 66 -69" fill="none" strokeWidth="11" strokeLinecap="round"/></g>;
       case 'company':return <g stroke={edge} strokeWidth="1.2">{[48,82,64,142,93,196,251,134,95,138,57,103,41].map((h,i)=><g key={i} transform={`translate(${80+i*34} 273)`}><path d={`M0 0V-${h*.72}l21 -12V0`} fill={side}/><path d={`M21 0V-${h}l10 10V0`} fill={face}/><path d={`M8 -14V-${h*.6}M14 -16V-${h*.64}`} opacity=".6"/></g>)}<path d="M305 22V0M84 283H526M106 294H491" /></g>;
@@ -90,7 +97,7 @@ export function AuroraArt({kind, compact = false, step = 0}: {kind: Motif; compa
       case 'axiora': return <g transform="translate(300 180) rotate(-24)">
         {series(27).map(i=><ellipse key={i} rx={16+Math.abs(i-13)*3} ry={48+Math.abs(i-13)*4}
           transform={`translate(${(i-13)*12} ${Math.round(46*Math.sin(i*Math.PI/13))}) rotate(${i*7})`}
-          stroke={edge} strokeWidth="2" fill={frost} fillOpacity=".23"/>)}
+          stroke={edge} strokeWidth="2.6" fill={face} fillOpacity=".33"/>)}
         {[0,13,26].map(i=><circle key={i} cx={(i-13)*12} r={step===i/13?22:11} fill={paint('orb')}/>)}
       </g>;
       case 'research': case 'atlas': case 'frontier-research':return constellation();
@@ -100,7 +107,7 @@ export function AuroraArt({kind, compact = false, step = 0}: {kind: Motif; compa
     }
   }
   const ribbon = kind==='research'||kind==='frontier-research'||kind==='axiora';
-  return <svg className="aurora-art" viewBox="0 0 600 360" fill="none" aria-hidden="true" focusable="false">
+  return <svg className={'aurora-art motif-'+kind} viewBox="0 0 600 360" fill="none" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id={key+'edge'} x1="0" y1=".1" x2=".9" y2="1">
         <stop stopColor={ice}/><stop offset=".46" stopColor="var(--art-highlight)"/><stop offset="1" stopColor={violet}/>

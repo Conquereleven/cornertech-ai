@@ -25,8 +25,8 @@ test('unrecognized contact intent does not enter markup or a mail subject',()=>{
 
 test.each([
  [/Discuss a project/,'Engineering project'],
- [/Explore a product/,'Product design partnership'],
- [/Talk about CornerTech AI/,'Investment & company']
+ [/Discuss a design partnership/,'Product design partnership'],
+ [/Discuss investment/,'Investment & company']
 ])('audience path %s preserves its subject without submitting',async(name,intent)=>{
  window.history.replaceState({},'','/');const network=vi.spyOn(globalThis,'fetch');render(<PublicApp/>);
  await userEvent.click(screen.getByRole('link',{name}));
@@ -103,4 +103,52 @@ test.each(['commerce', 'hyper-pos', 'cornerops'])('direct %s case link focuses t
   window.history.replaceState({}, '', '/products/' + id + '#applications');
   render(<PublicApp/>);
   await waitFor(() => expect(document.querySelector('#applications h2')).toHaveFocus());
+});
+
+test.each([
+  ['/company', 'Talk to the team', 'Engineering project'],
+  ['/company', 'Discuss investment', 'Investment & company'],
+  ['/company', 'Discuss a technology partnership', 'Technology partnership'],
+  ['/solutions/institutions', 'Discuss a pilot', 'Pilot proposal'],
+  ['/products/atlas', 'Discuss a research collaboration', 'Atlas Agent collaboration'],
+  ['/products/axiora', 'Discuss a research collaboration', 'Axiora AI collaboration'],
+  ['/products/frontier-research', 'Discuss a research collaboration', 'Frontier Research collaboration'],
+])('inquiry from %s via %s keeps all channels consistent', async (path, name, intent) => {
+  window.history.replaceState({}, '', path);
+  const network = vi.spyOn(globalThis, 'fetch');
+  render(<PublicApp/>);
+  await userEvent.click(screen.getByRole('link', {name}));
+  const encoded = encodeURIComponent('CornerTech AI — ' + intent);
+  for (const label of [/Prepare email/, /joel@cornertech.ae/]) {
+    expect(screen.getByRole('link', {name: label})).toHaveAttribute('href', 'mailto:joel@cornertech.ae?subject=' + encoded);
+  }
+  expect(screen.getByRole('link', {name: /WhatsApp/})).toHaveAttribute('href', 'https://wa.me/971555633651?text=' + encoded);
+  expect(network).not.toHaveBeenCalled();
+});
+
+test.each(['intent=Research&intent=Golos%20Italia', 'intent=Research%0Abcc%3Aother', 'intent=%EE%ZZ'])('malformed inquiry never reaches alternate links %s', query => {
+  window.history.replaceState({}, '', '/contact?' + query);
+  render(<PublicApp/>);
+  expect(screen.getByRole('link', {name:/WhatsApp/})).toHaveAttribute('href', 'https://wa.me/971555633651?text=' + encodeURIComponent('CornerTech AI — Engineering project'));
+});
+
+test('the synthetic rehearsal changes the suggested decision without creating an order', async () => {
+  window.history.replaceState({}, '', '/customer-stories/golos-italia');
+  const network = vi.spyOn(globalThis, 'fetch');
+  render(<PublicApp/>);
+  expect(screen.getByText('DEMO-01 · Synthetic order')).toBeVisible();
+  expect(screen.getByText('Hold the substitution')).toBeVisible();
+  await userEvent.click(screen.getByRole('button', {name:'More prepared'}));
+  expect(screen.getByText('Confirm the revised side')).toBeVisible();
+  expect(network).not.toHaveBeenCalled();
+});
+
+test('opening DEMO-01 preserves the cashier inquiry context', async () => {
+  window.history.replaceState({}, '', '/products/hyper-pos');
+  render(<PublicApp/>);
+  await userEvent.click(screen.getByRole('link', {name: /Explore use case — Golos Italia/}));
+  await userEvent.click(screen.getByRole('link', {name: /Follow DEMO-01/}));
+  expect(document.querySelector('#demo-order')).toHaveFocus();
+  await userEvent.click(screen.getByRole('link', {name: /Discuss this use case/}));
+  expect(screen.getByText('CornerTech AI — Golos Italia · Hyper POS')).toBeVisible();
 });
