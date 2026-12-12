@@ -4,6 +4,7 @@ import { StoryCard } from './PortfolioViews';
 
 export function AuroraHome() {
   const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   function tab(index: number) {
     return {
       tabIndex: active === index ? 0 : -1,
@@ -16,17 +17,18 @@ export function AuroraHome() {
         if (!Object.hasOwn(next, e.key)) return;
         e.preventDefault();
         setActive(next[e.key]);
+        setExpanded(true);
         document.getElementById('sol-' + next[e.key])?.focus();
       },
       onClick() {
         setActive(index);
-        requestAnimationFrame(() => {
-          const panel = document.getElementById('detail-' + index);
-          panel?.focus({preventScroll: true});
-          panel?.scrollIntoView({block: 'center'});
-        });
+        setExpanded(true);
       }
     };
+  }
+  function closeDetail() {
+    setExpanded(false);
+    document.getElementById('sol-' + active)?.focus();
   }
   return <>
     <section aria-labelledby="h1" className="hero">
@@ -117,6 +119,18 @@ export function AuroraHome() {
               </svg></span></button>
         </div>
       </div>
+      <div className="wrap solution-answer" onKeyDown={e=>{if(e.key==='Escape')closeDetail();}}>
+        {[
+          ['Keep the sale connected to the operation.', 'Follow a shopper’s choice from the storefront to the cart and the team preparing the order.', '/products/commerce', 'Explore Commerce'],
+          ['Give the next shift a clear starting point.', 'See how a manager can check stock, review open orders and decide what needs attention.', '/products/cornerops', 'Explore CornerOps One'],
+          ['Keep a person in charge of the decision.', 'Follow a document from the first request to a reviewer, with the evidence attached.', '/solutions/institutions', 'Explore institutional workflows'],
+        ].map(([title,copy,path,label],i)=>
+          <article key={path} aria-labelledby={'sol-'+i} id={'detail-'+i} role="tabpanel" tabIndex={0} hidden={!expanded||active!==i}>
+            <div><h3>{title}</h3><p>{copy}</p></div>
+            <Link className="text-action" to={path}>{label} →</Link>
+            <button type="button" onClick={closeDetail}>Back to choices ↑</button>
+          </article>)}
+      </div>
     </section>
     <section aria-label="Company and public work" className="proof">
       <div className="wrap proof-inner">
@@ -180,85 +194,6 @@ export function AuroraHome() {
           </div>
           <p className="product-note">Product maturity and availability vary. Conceptual architecture detail, not product evidence.</p>
         </div>
-      </div>
-    </section>
-    <section aria-label="Selected solution details" className="detail-band">
-      <div className="wrap">
-        <article aria-labelledby="sol-0" className="detail" id="detail-0" role="tabpanel" tabIndex={0} hidden={active !== 0}>
-          <div>
-            <p className="eyebrow">Solution / 01</p>
-            <h3>Keep the sale connected to the operation.</h3>
-            <p>Explore how storefronts, ordering, point of sale and merchant workflows can fit together. Product access and availability are confirmed per engagement.</p>
-            <Link className="inline-link" to="/products/commerce">Explore this direction <span>↗</span></Link>
-          </div>
-          <div className="flow-wrap">
-            <p className="micro">Illustrative workflow · No live systems connected</p>
-            <div className="flow">
-              <div>
-                <small>01 / SIGNAL</small>
-                <strong>Customer selection</strong>
-              </div>
-              <div>
-                <small>02 / CONTEXT</small>
-                <strong>Order &amp; stock</strong>
-              </div>
-              <div>
-                <small>03 / ACTION</small>
-                <strong>Merchant workflow</strong>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article aria-labelledby="sol-1" className="detail" id="detail-1" role="tabpanel" tabIndex={0} hidden={active !== 1}>
-          <div>
-            <p className="eyebrow">Solution / 02</p>
-            <h3>Give operational work a clearer context.</h3>
-            <p>Bring relevant information together and scope supervised automation around the way teams work.</p>
-            <Link className="inline-link" to="/products/cornerops">Explore this direction <span>↗</span></Link>
-          </div>
-          <div className="flow-wrap">
-            <p className="micro">Illustrative workflow · No live systems connected</p>
-            <div className="flow">
-              <div>
-                <small>01 / SIGNAL</small>
-                <strong>Information</strong>
-              </div>
-              <div>
-                <small>02 / CONTEXT</small>
-                <strong>Workflow context</strong>
-              </div>
-              <div>
-                <small>03 / ACTION</small>
-                <strong>Human decision</strong>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article aria-labelledby="sol-2" className="detail" id="detail-2" role="tabpanel" tabIndex={0} hidden={active !== 2}>
-          <div>
-            <p className="eyebrow">Solution / 03</p>
-            <h3>Engineer around the real constraint.</h3>
-            <p>Explore AI infrastructure, traceable institutional workflows and evaluation, with human oversight and clearly scoped responsibilities.</p>
-            <Link className="inline-link" to="/solutions">Explore this direction <span>↗</span></Link>
-          </div>
-          <div className="flow-wrap">
-            <p className="micro">Illustrative workflow · No live systems connected</p>
-            <div className="flow">
-              <div>
-                <small>01 / SIGNAL</small>
-                <strong>Define task</strong>
-              </div>
-              <div>
-                <small>02 / CONTEXT</small>
-                <strong>Evaluate output</strong>
-              </div>
-              <div>
-                <small>03 / ACTION</small>
-                <strong>Verify &amp; review</strong>
-              </div>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
     <section className="chapter home-cases">

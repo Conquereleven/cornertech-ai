@@ -26,7 +26,7 @@ function Search() {
       onClick={() => { setQuery(''); dialog.current?.showModal(); input.current?.focus(); }}>{icons.search}</button>
     <dialog aria-labelledby="search-title" id="search-dialog" ref={dialog}>
       <div className="search-head"><h2 id="search-title">Explore CornerTech AI</h2>
-        <button aria-label="Close search" className="close-search" id="search-close" type="button" onClick={() => dialog.current?.close()}>×</button>
+        <button aria-label="Close search" className="close-search" id="search-close" type="button" onClick={() => dialog.current?.close()}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3 3 15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg></button>
       </div>
       <input ref={input} aria-label="Search products and solutions" autoComplete="off" className="search-input" id="search-input"
         placeholder="Search products or solutions…" value={query} onChange={e => setQuery(e.target.value)} />
@@ -34,7 +34,7 @@ function Search() {
         {matches.map(x => <Link key={x.name} to={x.url} onClick={() => dialog.current?.close()}>
           <strong>{x.name}</strong><small>{x.detail}</small>
         </Link>)}
-        {!matches.length && <p>No matches. Try a product or solution name.</p>}
+        {!matches.length && <p>No matches. Try a product or solution name. <button className="reset-filter" onClick={() => {setQuery('');input.current?.focus();}}>Clear search</button></p>}
       </div>
     </dialog>
   </>;

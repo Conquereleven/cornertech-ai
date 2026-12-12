@@ -60,3 +60,40 @@ test.each([
   expect(screen.getByText(/hosted private storefront beta/)).toHaveTextContent(/synthetic data/);
   expect(container.querySelector('main a[href^="http"]')).toBeNull();
 });
+
+test.each([
+  ['commerce', '3L Dubai', 'CornerTech Commerce'],
+  ['commerce', 'Golos Italia', 'CornerTech Commerce'],
+  ['hyper-pos', 'Golos Italia', 'Hyper POS'],
+  ['cornerops', 'Golos Italia', 'CornerOps One'],
+])('contact preserves %s and %s until the visitor changes topic', async (id, story, product) => {
+  window.history.replaceState({}, '', '/products/' + id);
+  render(<PublicApp/>);
+  await userEvent.click(screen.getByRole('link', {name: 'Explore use case — ' + story}));
+  await userEvent.click(screen.getByRole('link', {name: /Discuss this use case/}));
+  const select = screen.getByRole('combobox', {name: 'I’d like to discuss'});
+  const link = screen.getByRole('link', {name: /Prepare email/});
+  const subject = 'CornerTech AI — ' + story + ' · ' + product;
+  expect(select).toHaveValue(story);
+  expect(screen.getByText(subject)).toBeVisible();
+  expect(link).toHaveAttribute('href', 'mailto:joel@cornertech.ae?subject=' + encodeURIComponent(subject));
+  await userEvent.selectOptions(select, 'Research');
+  expect(link).toHaveAttribute('href', 'mailto:joel@cornertech.ae?subject=' + encodeURIComponent('CornerTech AI — Research'));
+});
+
+test.each(['hyper-pos', 'commerce%0Abcc%3Atest', '__proto__'])('3L ignores unrelated or invalid source %s', source => {
+  window.history.replaceState({}, '', '/contact?intent=3L%20Dubai&from=' + source);
+  render(<PublicApp/>);
+  expect(screen.getByText('CornerTech AI — 3L Dubai')).toBeVisible();
+});
+
+test('solution choices reveal one panel and restore keyboard focus', async () => {
+  render(<PublicApp/>);
+  const tabs = screen.getAllByRole('tab');
+  await userEvent.click(tabs[0]);
+  await userEvent.keyboard('{ArrowRight}{Tab}');
+  expect(screen.getByRole('tabpanel')).toHaveFocus();
+  await userEvent.keyboard('{Escape}');
+  expect(screen.queryByRole('tabpanel')).toBeNull();
+  expect(tabs[1]).toHaveFocus();
+});

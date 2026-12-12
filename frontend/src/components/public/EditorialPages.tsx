@@ -1,310 +1,163 @@
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Closing, ProductCard, StoryCard, Inquiry } from './PortfolioViews';
+import { FileText, UserRound, ClipboardCheck, CheckCircle2 } from 'lucide-react';
+import { AuroraArt } from './AuroraArt';
 import { ConnectPrivacy } from './ConnectPrivacy';
+import { Action, Closing, Steps, StoryCard } from './PortfolioViews';
+import { Inquiry, contactLink } from './Inquiry';
+import { products, introductions } from './Portfolio';
 
-export const editorialPages: Record<string, React.ReactNode> = {
-  infrastructure: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Technology</p>
-        <h1 tabIndex={-1}>The foundations of useful intelligence.</h1>
-        <p className="page-lede">Execution, context and control for intelligent systems.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Architecture direction</p>
-        <h2>From a task to a traceable result.</h2>
-        <div className="scope-grid">
-          <article className="scope-item">
-            <p className="eyebrow">Execution</p>
-            <h3>ROKETH</h3>
-            <span className="stage">Development / prototype</span>
-            <p>Explore model-assisted tasks and evaluation.</p>
-            <Link className="inline-link" to="/products/roketh">Explore workstream →</Link>
-          </article>
-          <article className="scope-item">
-            <p className="eyebrow">Context</p>
-            <h3>CornerMemory · Enterprise Brain</h3>
-            <span className="stage">Architecture / planned</span>
-            <p>Permission-aware retrieval, context continuity and provenance are workstreams, not an available unified service.</p>
-            <Link className="inline-link" to="/contact?intent=AI%20Infrastructure">Explore workstream →</Link>
-          </article>
-          <article className="scope-item">
-            <p className="eyebrow">Routing</p>
-            <h3>CornerRouterWay</h3>
-            <span className="stage">Architecture workstream</span>
-            <p>Explore model selection within capability and policy constraints.</p>
-            <Link className="inline-link" to="/contact?intent=AI%20Infrastructure">Explore workstream →</Link>
-          </article>
-          <article className="scope-item">
-            <p className="eyebrow">Control</p>
-            <h3>Identity · Intelligence Platform</h3>
-            <span className="stage">Planned foundation</span>
-            <p>Explore scoped access, human approvals and traceable work.</p>
-            <Link className="inline-link" to="/contact?intent=AI%20Infrastructure">Explore workstream →</Link>
-          </article>
+function Lead({page,children}: {page:keyof typeof introductions; children?:ReactNode}) {
+  const [label,title,description]=introductions[page];
+  return <section className={'scene editorial-lead '+page}><div className="wrap">
+    <div className="editorial-copy"><p className="eyebrow">{label}</p>
+      <h1 tabIndex={-1}>{title}</h1><p className="lede">{description}</p>{children}
+    </div>
+    <AuroraArt kind={page}/>
+  </div></section>;
+}
+
+const solutions = [
+  ['commerce','Intelligent Commerce','Help a shopper choose the right product.','Make pack sizes, variants and quantities easy to compare. Carry the selection into the cart and through to the people preparing the order.', 'commerce', 'See Commerce', '/products/commerce'],
+  ['operations','Business Operations','Keep the next shift informed.','Let a cashier flag an open item. Give the manager the order and inventory context needed to decide what to do next.', 'cornerops','See CornerOps One','/products/cornerops'],
+  ['enterprise','Enterprise AI Solutions','Give reviewers the evidence behind a decision.','Start with an incoming document. Define who may inspect it, what an AI may extract and who must approve the proposed action.', 'institutions','Explore institutional workflows','/solutions/institutions']
+] as const;
+function Solutions() {
+  return <>
+    <section className="directory-head"><div className="wrap"><p className="eyebrow">Solutions</p>
+      <h1 tabIndex={-1}>{introductions.solutions[1]}</h1>
+      <nav aria-label="Solution areas" className="jump-links">{solutions.map(([id,label])=><a key={id} href={'#'+id}>{label} ↓</a>)}</nav>
+    </div></section>
+    <div className="wrap">{solutions.map(([id,label,title,copy,art,action,to],i)=>
+      <section key={id} id={id} className="solution-row">
+        <div><p className="eyebrow">0{i+1} / {label}</p><h2 tabIndex={-1}>{title}</h2>
+          <p className="lede">{copy}</p><Action quiet to={to}>{action}</Action></div>
+        <AuroraArt kind={art}/>
+      </section>)}</div>
+    <Closing title="Where does your team lose time?" label="Discuss your workflow" intent="Engineering project"/>
+  </>;
+}
+
+function Technology() {
+  const [complete,setComplete]=useState(true);
+  return <>
+    <Lead page="technology"><div className="actions"><Action to="/products/roketh">Explore ROKETH</Action>
+      <Action quiet to={contactLink('AI Infrastructure')}>Discuss architecture</Action></div></Lead>
+    <section className="wrap work-strip example">
+      <div><p className="eyebrow">Illustrative workflow · Synthetic data</p>
+        <h2>Should this request move forward?</h2>
+        <p className="lede">Consider a change to a delivery date. Try the same request with and without a source document.</p>
+        <div className="step-buttons" role="group" aria-label="Document scenario">
+          <button aria-pressed={complete} onClick={()=>setComplete(true)}>Source attached</button>
+          <button aria-pressed={!complete} onClick={()=>setComplete(false)}>Source missing</button>
         </div>
       </div>
+      <div className="trace" aria-live="polite"><Steps items={[
+        ['Request','Move delivery from Tuesday to Thursday.'],
+        ['Source check',complete?'The attached note names Thursday. The proposed date matches the source.':'No supporting note is available. The proposed date cannot be verified.'],
+        [complete?'Ready for review':'Hold the change',complete?'A dispatcher checks the note and decides whether to accept. The schedule stays unchanged.':'Ask the sender for the original note. The schedule stays unchanged.']
+      ]}/></div>
     </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Scope first</p>
-        <h2>Start with the constraint.</h2>
-        <p className="chapter-lede">Data boundaries, existing tools and evaluation shape the architecture. Each engagement is scoped before implementation.</p>
-      </div>
+    <section className="wrap work-strip"><p className="eyebrow">Engineering direction</p><h2>What the system needs.</h2>
+      <Steps items={[
+        ['Context','CornerMemory and Enterprise Brain explore how to retrieve a permitted source and retain its origin.'],
+        ['Model selection','CornerRouterWay is a design for matching a task to a model within the agreed access rules.'],
+        ['Control','Identity and Intelligence Platform work focuses on permissions, human approval and a record of the action.']
+      ]}/>
+      <p className="availability">These are proposed building blocks. ROKETH is an engineering prototype for testing tasks and reviewing outputs.</p>
     </section>
-    <Closing />
-  </>,
-  research: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Frontier Research</p>
-        <h1 tabIndex={-1}>Progress begins with a better question.</h1>
-        <p className="page-lede">Experimental and frontier intelligence research.</p>
-      </div>
+  </>;
+}
+
+function Institutions() {
+  const workflow = [
+    [FileText,'Document','A coordinator receives a revised policy and marks the clause that changed.'],
+    [UserRound,'Owner','The department lead assigns a policy officer to check the impact.'],
+    [ClipboardCheck,'Review','The officer compares both versions and attaches the relevant passages.'],
+    [CheckCircle2,'Decision','An authorised reviewer signs off or returns the request with a reason.']
+  ] as const;
+  return <>
+    <Lead page="institutions"><div className="actions"><Action to={contactLink('Institutional workflows')}>Discuss an approval process</Action></div></Lead>
+    <section className="work-strip wrap"><p className="eyebrow">Illustrative workflow · Synthetic example</p>
+      <h2>Review a policy change.</h2>
+      <ol className="policy-flow">{workflow.map(([Icon,label,text],i)=><li key={label}>
+        <div><Icon aria-hidden="true"/><span>0{i+1}</span></div><h3>{label}</h3><p>{text}</p>
+      </li>)}</ol>
+      <div className="pair"><Action quiet to="/products/council">Trace approvals in Council OS</Action>
+        <Action quiet to="/products/regtech">Explore obligations in RegTech</Action></div>
+      <p className="availability">Council OS is in testing. RegTech is a prototype. Your organisation retains decision authority.</p>
     </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Research lines</p>
-        <h2>Build knowledge through evidence.</h2>
-        <div className="case-grid">
-          <ProductCard id="axiora" />
-          <ProductCard id="atlas" />
-          <ProductCard id="frontier-research" />
-        </div>
-      </div>
+  </>;
+}
+
+function Research() {
+  return <>
+    <Lead page="research"><div className="actions"><Action to={contactLink('Research')}>Propose a research collaboration</Action></div></Lead>
+    <section className="wrap work-strip studies">
+      <p className="eyebrow">Research agenda</p><h2>Three open questions.</h2>
+      {(['axiora','atlas','frontier-research'] as const).map((id,i)=>{
+        const p=products[id];
+        return <article key={id}>
+          <div><p className="micro">0{i+1} / {p.name}</p><h3>{p.headline}</h3><Action quiet to={'/products/'+id}>Explore {p.short}</Action></div>
+          <div><h4>Proposed method</h4><p>{p.steps[1][1]}</p></div>
+          <div><h4>Result to examine</h4><p>{p.steps[2][1]}</p></div>
+        </article>;
+      })}
+      <p className="availability">These are proposed studies. No comparative performance results have been published here.</p>
     </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Method</p>
-        <h2>A question. A method. A result.</h2>
-        <p className="chapter-lede">Our research separates experimental evidence from broader hypotheses. No claim of deployed general intelligence.</p>
-      </div>
+  </>;
+}
+
+const industries = [
+  ['Retail & food commerce','Which pack or cake variant did the shopper choose?','See customer stories','/customer-stories'],
+  ['Restaurants','What should the cashier hand over to the next shift?','Explore the Golos Italia pilot','/customer-stories/golos-italia'],
+  ['Institutions','Who reviewed the source document and approved the change?','Follow a policy review','/solutions/institutions'],
+  ['Trade','Is this lead current and backed by a reliable source?','Read the Atlas research question','/products/atlas'],
+  ['Industrial operations','Who decides when an exception stops a process?','Discuss an engineering project',contactLink('Engineering project')]
+];
+function Industries() {
+  return <><Lead page="industries"/><section className="wrap industry-index">
+    {industries.map(([sector,question,action,url],i)=><article key={sector}>
+      <span className="step-num">0{i+1}</span><h2>{sector}</h2><p>{question}</p><Action quiet to={url}>{action}</Action>
+    </article>)}
+  </section></>;
+}
+
+function Company() {
+  return <>
+    <Lead page="company"><div className="actions"><Action to="/customer-stories">See our work</Action>
+      <Action quiet to={contactLink('Investment & company')}>Talk to the team</Action></div></Lead>
+    <section className="wrap work-strip company-story"><div>
+      <p className="eyebrow">CornerTech AI DWC-LLC</p><h2>United Arab Emirates</h2></div>
+      <div><h3>How we work with you</h3><p className="lede">We start with one task your team can show us. Together we map the decisions, agree what information can be used and choose a small test that would demonstrate value.</p>
+        <p className="lede">A storefront can show how a product choice reaches the cart. An institutional pilot can test whether a reviewer can trace a decision to its source.</p>
+        <Action quiet to="/solutions">Find a starting point</Action></div>
     </section>
-    <Closing />
-  </>,
-  industries: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Industries</p>
-        <h1 tabIndex={-1}>Built around the work.</h1>
-        <p className="page-lede">Applications for commerce, hospitality, institutions, trade and industry.</p>
-      </div>
+  </>;
+}
+
+function Trust() {
+  return <>
+    <Lead page="trust"><nav className="jump-links" aria-label="CornerTech Connect privacy">
+      <Link to="/trust#cornertech-connect-privacy">Privacy notice ↓</Link>
+      <Link to="/trust#cornertech-connect-data-deletion">Access or delete data ↓</Link>
+    </nav></Lead>
+    <section className="wrap work-strip"><h2>Questions to settle before a pilot.</h2>
+      <Steps items={[
+        ['What can we use?','Identify the smallest set of information needed for the task. Start with synthetic examples where possible.'],
+        ['Who can act?','Agree which people may review, approve or stop a change before connecting an operational system.'],
+        ['What stays on record?','Define which sources and decisions need to be retained, for how long and who can request access.']
+      ]}/>
+      <Action quiet to={contactLink('Security requirements')}>Discuss security requirements</Action>
     </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Industry focus</p>
-        <h2>Technology built around real work.</h2>
-        <div className="scope-grid">
-          <article className="scope-item">
-            <h3>Commerce &amp; hospitality</h3>
-            <p>Storefronts, order and restaurant operations.</p>
-            <Link className="inline-link" to="/products/commerce">Explore →</Link>
-          </article>
-          <article className="scope-item">
-            <h3>Institutions &amp; regulated operations</h3>
-            <p>Coordinate responsibilities and evidence.</p>
-            <Link className="inline-link" to="/solutions/institutions">Explore →</Link>
-          </article>
-          <article className="scope-item">
-            <h3>Trade &amp; distribution</h3>
-            <p>Source-led opportunity intelligence.</p>
-            <Link className="inline-link" to="/products/atlas">Explore →</Link>
-          </article>
-          <article className="scope-item">
-            <h3>Industrial &amp; field operations</h3>
-            <p>Scope exception handling and decision support around real constraints.</p>
-            <Link className="inline-link" to="/contact?intent=Engineering%20project">Explore →</Link>
-          </article>
-        </div>
-      </div>
-    </section>
-    <Closing />
-  </>,
-  solutions: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Our solutions</p>
-        <h1 tabIndex={-1}>From operations to enterprise intelligence.</h1>
-        <p className="page-lede">Three commercial pathways, scoped to the work.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Solution / 01</p>
-        <h2>Intelligent Commerce</h2>
-        <p className="chapter-lede">Connect storefronts, sales and merchant operations.</p>
-        <div className="case-grid">
-          <ProductCard id="commerce" />
-          <ProductCard id="hyper-pos" />
-          <ProductCard id="cornerops" />
-        </div>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Solution / 02</p>
-        <h2>Business Operations</h2>
-        <p className="chapter-lede">Connect workflows, teams and operational intelligence.</p>
-        <div className="case-grid">
-          <ProductCard id="cornerops" />
-          <ProductCard id="council" />
-          <ProductCard id="atlas" />
-        </div>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Solution / 03</p>
-        <h2>Enterprise AI Solutions</h2>
-        <p className="chapter-lede">Engineer intelligent systems around complex organizational constraints.</p>
-        <div className="case-grid">
-          <ProductCard id="roketh" />
-          <ProductCard id="regtech" />
-          <ProductCard id="council" />
-        </div>
-      </div>
-    </section>
-    <Closing />
-  </>,
-  institutions: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Institutional Intelligence</p>
-        <h1 tabIndex={-1}>Intelligence for institutional work.</h1>
-        <p className="page-lede">Coordination, obligations, evidence and human oversight.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Institutional work</p>
-        <h2>Make responsibilities traceable.</h2>
-        <div className="case-grid">
-          <ProductCard id="council" />
-          <ProductCard id="regtech" />
-          <ProductCard id="atlas" />
-        </div>
-      </div>
-    </section>
-    <Closing />
-  </>,
-  stories: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Selected work</p>
-        <h1 tabIndex={-1}>Real work. Clear boundaries.</h1>
-        <p className="page-lede">Selected public commerce projects and identified pilot use cases.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Use cases</p>
-        <h2>See the work.</h2>
-        <div className="case-grid">
-          <StoryCard id="hungry-guru" />
-          <StoryCard id="3l-dubai" />
-          <StoryCard id="golos-italia" />
-        </div>
-      </div>
-    </section>
-    <Closing />
-  </>,
-  trust: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Trust &amp; Security</p>
-        <h1 tabIndex={-1}>Trust is an engineering responsibility.</h1>
-        <p className="page-lede">Human oversight, scoped access and truthful evidence.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Engineering principles</p>
-        <h2>Designed with responsibility.</h2>
-        <div className="scope-grid">
-          <div className="scope-item">
-            <span className="micro">01 /</span>
-            <h3>Human oversight for consequential actions</h3>
-          </div>
-          <div className="scope-item">
-            <span className="micro">02 /</span>
-            <h3>Scoped access and data boundaries</h3>
-          </div>
-          <div className="scope-item">
-            <span className="micro">03 /</span>
-            <h3>Truthful capability and maturity statements</h3>
-          </div>
-          <div className="scope-item">
-            <span className="micro">04 /</span>
-            <h3>Evidence and engagement-specific security requirements</h3>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Scope</p>
-        <h2>Security is engagement-specific.</h2>
-        <p className="chapter-lede">Discuss your security requirements before an engagement. This website does not assert a certification or blanket regulatory compliance.</p>
-        <Link className="inline-link" to="/contact?intent=Security%20requirements">Discuss requirements →</Link>
-      </div>
-    </section>
-    <ConnectPrivacy />
-    <Closing />
-  </>,
-  company: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">CornerTech AI</p>
-        <h1 tabIndex={-1}>Born in the UAE. Built for the world.</h1>
-        <p className="page-lede">We engineer AI-native software and explore the infrastructure behind intelligent systems.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Our work</p>
-        <h2>Intelligence, engineered.</h2>
-        <p className="chapter-lede">Enterprise applications, institutional intelligence and frontier research. We focus on practical systems, clear scope and people in control.</p>
-        <div className="case-grid">
-          <StoryCard id="hungry-guru" />
-          <StoryCard id="3l-dubai" />
-          <StoryCard id="golos-italia" />
-        </div>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Work with us</p>
-        <h2>A focused conversation.</h2>
-        <Link className="primary-cta" to="/contact">Talk to our team →</Link>
-      </div>
-    </section>
-    <Closing />
-  </>,
-  contact: <>
-    <section className="page-intro">
-      <div aria-hidden="true" className="page-lines" />
-      <div className="wrap">
-        <p className="eyebrow">Work with us</p>
-        <h1 tabIndex={-1}>Make the next move count.</h1>
-        <p className="page-lede">Choose a focused conversation with CornerTech AI.</p>
-      </div>
-    </section>
-    <section className="chapter">
-      <div className="wrap">
-        <p className="eyebrow">Contact</p>
-        <h2>What brings you here?</h2>
-        <Inquiry />
-      </div>
-    </section>
-  </>,
+    <ConnectPrivacy/>
+  </>;
+}
+export const editorialPages:Record<string,ReactNode> = {
+  infrastructure:<Technology/>, institutions:<Institutions/>, research:<Research/>, industries:<Industries/>,
+  company:<Company/>, trust:<Trust/>, solutions:<Solutions/>, contact:<Inquiry/>,
+  stories:<><Lead page="stories"/><section className="work-strip wrap">
+    <h2>Explore the customer journey.</h2>
+    <div className="case-grid"><StoryCard id="hungry-guru"/><StoryCard id="3l-dubai"/><StoryCard id="golos-italia"/></div>
+  </section><Closing title="How do your customers order?" label="Discuss your storefront" intent="CornerTech Commerce"/></>
 };
