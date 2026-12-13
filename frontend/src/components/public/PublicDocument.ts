@@ -28,7 +28,6 @@ export function publicDocument(template: string, page: PublicDocument) {
     .replace(/<meta\b[^>]*(?:name|property)=["'](?:description|robots|og:[\w:]+|twitter:[\w:]+)["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
     .replace('</head>', meta + '\n  </head>')
-    .replace('<head>', /^\/(products|ai-infrastructure|research|company)\/?$/.test(page.path)
-      ? '<head><script src="/editorial/r5/theme-early.js"></script>' : '<head>')
+    .replace('<head>', '<head><script src="/aurora/preferences.js"></script>')
     .replace('<div id="root"></div>', '<div id="root">' + page.markup + '</div>');
 }

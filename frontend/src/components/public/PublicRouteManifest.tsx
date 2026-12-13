@@ -1,24 +1,53 @@
-import { engineeredContent as content } from '../../config/publicContent';
-const route = (id: string, path: string, h1: string, description: string) => ({ id, path, copy: { h1, title: `${id === 'home' ? 'Intelligence, Engineered' : h1} | CornerTech AI`, description } });
+import { products, stories, introductions as editorialIntros } from './Portfolio';
+
+const route = (id:string, path:string, h1:string, description:string, title=h1+' | CornerTech AI') =>
+  ({id, path, copy:{h1, description, title}});
+
+function editorial(id:string, path:string, key:keyof typeof editorialIntros) {
+  const [label,h1,description] = editorialIntros[key];
+  return route(id, path, h1, description, label+' | CornerTech AI');
+}
 export const publicRoutes = [
- route('home','/',content.hero,'CornerTech AI builds enterprise applications and explores the infrastructure, institutional systems and research behind practical intelligence. Born in the UAE. Built for the world.'),
- route('products','/products','Intelligence, put to work.','Explore CornerTech AI applications and research with clear development stages and availability.'),
- ...content.products.map(p => route(p.id,`/products/${p.id}`,p.name,`${p.summary} ${p.stage}; customer availability is not announced.`)),
- route('infrastructure','/ai-infrastructure','The foundations of useful intelligence.','Explore model execution, context, identity and control workstreams at CornerTech AI. Maturity is stated per capability.'),
- route('research','/research','Progress begins with a better question.','Explore CornerTech AI research into adaptive learning, traceable intelligence and evaluation. Research is distinct from product availability.'),
- route('industries','/industries','Built around the work.','Engineering for commerce, institutions, trade and industrial workflows in the UAE and GCC.'),
- route('solutions','/solutions','From complexity to a working system.','Custom engineering, AI automation and systems integration, scoped to your operational needs.'),
- route('institutions','/solutions/institutions','Intelligence for institutional work.','Explore institutional coordination, obligation management and traceable decisions with honest product stages.'),
- route('stories','/customer-stories','Selected work. Clear boundaries.','A public project record for 3L Dubai. No invented metrics, endorsements or customer data.'),
- route('3l','/customer-stories/3l-dubai','3L Dubai.','A public project record for a food-commerce web experience. Scope and evidence are distinguished from outcomes.'),
- route('trust','/trust','Trust is an engineering responsibility.','How CornerTech AI approaches human oversight, data boundaries, truthful maturity and engagement-specific security requirements.'),
- route('company','/company','Born in the UAE. Built for the world.','CornerTech AI is building practical intelligent systems with a focus on enterprise applications, infrastructure, institutional intelligence and research.'),
- route('contact','/contact','Let’s build something that matters.','Discuss an engineering project, product design partnership, investment, infrastructure or research with CornerTech AI.')
+  route('home','/','Make intelligence work for your business.','AI-native software for commerce, operations and enterprise intelligence.','CornerTech AI — Intelligence, engineered.'),
+  route('products','/products','Find the right tool for the work.','Explore products, pilots and research by task and area.','Products | CornerTech AI'),
+  ...Object.values(products).map(p=>route(p.id, '/products/'+p.id, p.name, p.summary)),
+  editorial('infrastructure','/ai-infrastructure','technology'),
+  editorial('research','/research','research'),
+  editorial('industries','/industries','industries'),
+  editorial('solutions','/solutions','solutions'),
+  editorial('institutions','/solutions/institutions','institutions'),
+  editorial('stories','/customer-stories','stories'),
+  ...Object.entries(stories).map(([id,s])=>route(id==='3l-dubai'?'3l':id,'/customer-stories/'+id,s.name,s.summary)),
+  editorial('trust','/trust','trust'),
+  editorial('company','/company','company'),
+  route('contact','/contact','What would you like to solve?','Discuss a project, customer story, product or research collaboration with CornerTech AI.','Contact | CornerTech AI')
 ];
 export type PublicPageId = string;
 export const publicNavigation = [
- {label:'Products',href:'/products'}, {label:'AI Infrastructure',href:'/ai-infrastructure'},
- {label:'Research',href:'/research'}, {label:'Company',href:'/company'}
+  {
+    "label": "Solutions",
+    "href": "/solutions"
+  },
+  {
+    "label": "Products",
+    "href": "/products"
+  },
+  {
+    "label": "Technology",
+    "href": "/ai-infrastructure"
+  },
+  {
+    "label": "Industries",
+    "href": "/industries"
+  },
+  {
+    "label": "Research",
+    "href": "/research"
+  },
+  {
+    "label": "Company",
+    "href": "/company"
+  }
 ];
 export function publicMetadata(pathname: string) {
  const item = publicRoutes.find(r => r.path === (pathname.replace(/\/+$/, '') || '/'));
@@ -31,10 +60,10 @@ export function publicRobots(pathname:string,hostname:string) {
 // Reuse approved artwork; social previews describe the company, not a product UI.
 export const publicSocial = {
  'og:type':'website', 'og:site_name':'CornerTech AI', 'og:locale':'en_AE',
- 'og:image':'https://cornertech.ae/editorial/frontier.webp',
- 'og:image:width':'2048', 'og:image:height':'683',
- 'og:image:alt':'CornerTech AI — original conceptual artwork of an arch over a mountain horizon',
+ 'og:image':'https://cornertech.ae/aurora/aurora-landscape-54b88c8a02.webp',
+ 'og:image:width':'1672', 'og:image:height':'941',
+ 'og:image:alt':'CornerTech AI — original conceptual artwork of the Aurora landscape',
  'twitter:card':'summary_large_image',
- 'twitter:image':'https://cornertech.ae/editorial/frontier.webp',
- 'twitter:image:alt':'CornerTech AI — original conceptual artwork of an arch over a mountain horizon'
+ 'twitter:image':'https://cornertech.ae/aurora/aurora-landscape-54b88c8a02.webp',
+ 'twitter:image:alt':'CornerTech AI — original conceptual artwork of the Aurora landscape'
 } as const;
